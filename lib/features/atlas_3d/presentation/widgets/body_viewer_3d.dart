@@ -16,6 +16,7 @@ class BodyViewer3D extends StatefulWidget {
     super.key,
     required this.organs,
     required this.selectedOrganId,
+    required this.selectedSystem,
     required this.transformationController,
     required this.showLabels,
     required this.useReal3D,
@@ -25,6 +26,7 @@ class BodyViewer3D extends StatefulWidget {
 
   final List<OrganModel> organs;
   final String selectedOrganId;
+  final String selectedSystem;
   final TransformationController transformationController;
   final bool showLabels;
   final bool useReal3D;
@@ -131,28 +133,36 @@ class _BodyViewer3DState extends State<BodyViewer3D>
 }
 ''';
 
+  String get _activeModelAsset {
+    return switch (widget.selectedSystem) {
+      'cardiovascular' => 'assets/models/cardiovascular.glb',
+      'respiratorio' => 'assets/models/respiratorio.glb',
+      'digestivo' => 'assets/models/digestivo.glb',
+      'nervoso' => 'assets/models/nervoso.glb',
+      _ => 'assets/models/body_base.glb',
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.useReal3D && _supportsModelViewer) {
+      final modelSrc = _activeModelAsset;
       return Stack(
         fit: StackFit.expand,
         children: [
           ModelViewer(
             key: ValueKey(
-              'glb_${widget.resetVersion}_${widget.selectedOrganId}_${widget.showLabels}_${widget.organs.length}',
+              'glb_${modelSrc}_${widget.resetVersion}_${widget.selectedOrganId}_${widget.showLabels}',
             ),
-            src: 'assets/models/body_base.glb',
-            alt: 'Modelo anatómico humano 3D interativo offline',
+            src: modelSrc,
+            alt: 'Modelo anatómico humano 3D Z-Anatomy (CC BY-SA 4.0)',
             backgroundColor: AppColors.surface,
             cameraControls: true,
-            autoRotate: false,
+            autoRotate: true,
+            autoRotateDelay: 1200,
             disableZoom: false,
-            shadowIntensity: 0.6,
+            shadowIntensity: 0.7,
             exposure: 1.15,
-            cameraOrbit: '0deg 82deg 2.35m',
-            cameraTarget: '0m 1.18m 0m',
-            minCameraOrbit: 'auto auto 1.2m',
-            maxCameraOrbit: 'auto auto 3.6m',
             innerModelViewerHtml: _buildHotspotsHtml(),
             relatedCss: _hotspotCss,
             javascriptChannels: {

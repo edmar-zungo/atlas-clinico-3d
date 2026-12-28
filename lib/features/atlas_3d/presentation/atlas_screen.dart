@@ -72,6 +72,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
           BodyViewer3D(
             organs: visibleOrgans,
             selectedOrganId: selectedOrgan.id,
+            selectedSystem: selectedSystem,
             transformationController: _transformController,
             showLabels: showAllLabels,
             useReal3D: useReal3D,

@@ -406,6 +406,46 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                 },
               ),
             ),
+            const SizedBox(height: 24),
+
+            // 5. Créditos & Licenças Open Source (CC BY-SA 4.0)
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.outline),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.info_outline_rounded,
+                    size: 18,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Modelos 3D · Licença CC BY-SA 4.0',
+                          style: textTheme.labelMedium?.copyWith(
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Anatomia 3D derivada de Z-Anatomy e BodyParts3D (DBCLS), otimizada para visualização offline.',
+                          style: textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
