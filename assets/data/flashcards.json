@@ -1,0 +1,44 @@
+[
+  {
+    "id": "fc-1",
+    "categoria": "Malária · Terapêutica",
+    "doencaId": "malaria-grave",
+    "pergunta": "Qual é o tratamento de 1ª linha para Malária não complicada?",
+    "resposta": "Artemeter + Lumefantrina (ACT) por via oral durante 3 dias, administrado com alimentos."
+  },
+  {
+    "id": "fc-2",
+    "categoria": "Malária · Diagnóstico",
+    "doencaId": "malaria-grave",
+    "pergunta": "Qual é o exame padrão-ouro para o diagnóstico laboratorial de Malária?",
+    "resposta": "Microscopia por gota espessa e esfregaço sanguíneo, permitindo quantificar a parasitemia e identificar a espécie."
+  },
+  {
+    "id": "fc-3",
+    "categoria": "Cardiovascular · Urgência",
+    "doencaId": "infarto-agudo-miocardio",
+    "pergunta": "Qual é o prazo máximo recomendado para realizar um ECG de 12 derivações na suspeita de IAM?",
+    "resposta": "Menos de 10 minutos após o primeiro contacto médico, acompanhado de AAS 150–300 mg mastigado."
+  },
+  {
+    "id": "fc-4",
+    "categoria": "Farmacologia · Diuréticos",
+    "doencaId": "hipertensao-arterial",
+    "pergunta": "Onde atua a Hidroclorotiazida no nefrónio e qual eletrólito requer vigilância?",
+    "resposta": "Inibe o cotransportador Na⁺/Cl⁻ no túbulo contornado distal. Deve-se vigiar principalmente o potássio sérico (risco de hipocaliemia)."
+  },
+  {
+    "id": "fc-5",
+    "categoria": "Respiratório · Conduta",
+    "doencaId": "pneumonia-comunitaria",
+    "pergunta": "Que parâmetros avalia o escore CURB-65 na Pneumonia Adquirida na Comunidade?",
+    "resposta": "Confusão mental, Ureia elevada, Frequência Respiratória ≥ 30 irpm, Pressão Arterial baixa e Idade ≥ 65 anos."
+  },
+  {
+    "id": "fc-6",
+    "categoria": "Farmacologia · IECA",
+    "doencaId": "hipertensao-arterial",
+    "pergunta": "Qual é a principal contraindicação absoluta do Enalapril em mulheres em idade fértil?",
+    "resposta": "Gravidez (risco teratogénico e lesão renal fetal)."
+  }
+]

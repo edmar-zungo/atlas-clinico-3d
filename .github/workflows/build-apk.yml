@@ -1,0 +1,56 @@
+name: Build Android APK (Atlas Clínico 3D)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android project & configure offline 3D WebView
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create . --platforms=android --org com.atlasclinico --project-name atlas_clinico_3d
+          fi
+          python3 - << 'PY'
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              xml = f.read()
+          xml = xml.replace('android:label="atlas_clinico_3d"', 'android:label="Atlas Clínico 3D"')
+          if 'android:usesCleartextTraffic' not in xml:
+              xml = xml.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(xml)
+          PY
+
+      - name: Install dependencies & analyze
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+
+      - name: Build Universal Release APK
+        run: flutter build apk --release
+
+      - name: Upload Release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-clinico-3d-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30

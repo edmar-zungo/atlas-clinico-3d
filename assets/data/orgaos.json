@@ -1,0 +1,91 @@
+[
+  {
+    "id": "coracao",
+    "nome": "Coração",
+    "nomeCompleto": "Coração & Vasos",
+    "sistema": "cardiovascular",
+    "sistemaLabel": "Sistema Cardiovascular",
+    "icone": "cardiology",
+    "resumo": "Órgão muscular central responsável pelo bombeamento sanguíneo na circulação sistémica e pulmonar.",
+    "hotspot": {
+      "x": 0.53,
+      "y": 0.41,
+      "model": "body_base.glb",
+      "position": "0.02m 1.24m 0.09m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 8,
+    "totalFarmacos": 12,
+    "doencasIds": [
+      "hipertensao-arterial",
+      "insuficiencia-cardiaca",
+      "infarto-agudo-miocardio"
+    ]
+  },
+  {
+    "id": "pulmoes",
+    "nome": "Pulmões",
+    "nomeCompleto": "Pulmões & Vias Aéreas",
+    "sistema": "respiratorio",
+    "sistemaLabel": "Sistema Respiratório",
+    "icone": "pulmonology",
+    "resumo": "Órgãos pareados onde ocorre a hematose alveolar (troca de oxigénio e dióxido de carbono).",
+    "hotspot": {
+      "x": 0.40,
+      "y": 0.37,
+      "model": "body_base.glb",
+      "position": "-0.08m 1.28m 0.08m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 7,
+    "totalFarmacos": 9,
+    "doencasIds": [
+      "pneumonia-comunitaria",
+      "asma-bronquica"
+    ]
+  },
+  {
+    "id": "figado",
+    "nome": "Fígado",
+    "nomeCompleto": "Fígado & Vias Biliares",
+    "sistema": "digestivo",
+    "sistemaLabel": "Sistema Digestivo",
+    "icone": "gastroenterology",
+    "resumo": "Maior glândula do corpo humano; desempenha funções metabólicas, de destoxificação e ciclo pré-eritrocitário na malária.",
+    "hotspot": {
+      "x": 0.43,
+      "y": 0.52,
+      "model": "body_base.glb",
+      "position": "-0.06m 1.12m 0.09m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 5,
+    "totalFarmacos": 7,
+    "doencasIds": [
+      "malaria-grave",
+      "hepatite-viral"
+    ]
+  },
+  {
+    "id": "cerebro",
+    "nome": "Cérebro",
+    "nomeCompleto": "Cérebro & SNC",
+    "sistema": "nervoso",
+    "sistemaLabel": "Sistema Nervoso",
+    "icone": "neurology",
+    "resumo": "Centro integrador do sistema nervoso central responsável pela cognição, motricidade, sensibilidade e homeostase.",
+    "hotspot": {
+      "x": 0.49,
+      "y": 0.19,
+      "model": "body_base.glb",
+      "position": "0.0m 1.62m 0.08m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 6,
+    "totalFarmacos": 10,
+    "doencasIds": [
+      "avc-isquemico",
+      "malaria-grave"
+    ]
+  }
+]

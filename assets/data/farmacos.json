@@ -1,0 +1,179 @@
+[
+  {
+    "id": "artemeter-lumefantrina",
+    "nome": "Artemeter + Lumefantrina",
+    "classe": "Antimalárico · ACT",
+    "categoria": "antimalaricos",
+    "mecanismoAcao": "Gera radicais livres que lesam proteínas do parasita na fase eritrocitária e inibe a destoxificação do grupo heme no vacúolo digestivo.",
+    "alerta": "Atenção: Tomar com alimentos",
+    "alertaIcone": "restaurant",
+    "posologia": "Adultos (>35 kg): 4 comprimidos (80/480 mg) às 0h, 8h, 24h, 36h, 48h e 60h (total de 6 doses em 3 dias).",
+    "indicacoes": [
+      "Malária não complicada por Plasmodium falciparum",
+      "Infeções mistas por Plasmodium"
+    ],
+    "contraindicacoes": [
+      "Hipersensibilidade aos componentes",
+      "Prolongamento congénito do intervalo QT",
+      "Malária grave (preferir Artesunato IV)"
+    ],
+    "interacoes": [
+      "Indutores fortes do CYP3A4 (rifampicina, carbamazepina) reduzem níveis séricos",
+      "Fármacos que prolongam o intervalo QT"
+    ]
+  },
+  {
+    "id": "hidroclorotiazida",
+    "nome": "Hidroclorotiazida",
+    "classe": "Anti-hipertensor · Diurético Tiazídico",
+    "categoria": "anti-hipertensores",
+    "mecanismoAcao": "Inibe o cotransportador Na⁺/Cl⁻ no túbulo contornado distal, promovendo natriurese e redução da resistência vascular periférica.",
+    "alerta": "Atenção: Vigiar potássio sérico",
+    "alertaIcone": "monitor_heart",
+    "posologia": "Adultos: 12,5 a 25 mg por via oral 1 vez ao dia, preferencialmente pela manhã.",
+    "indicacoes": [
+      "Hipertensão arterial sistémica (1ª linha)",
+      "Edema associado a insuficiência cardíaca leve a moderada"
+    ],
+    "contraindicacoes": [
+      "Anúria ou insuficiência renal grave (TFG < 30 mL/min)",
+      "Hipocaliemia ou hiponatremia refratária",
+      "Alergia grave a sulfonamidas"
+    ],
+    "interacoes": [
+      "Lítio (aumenta risco de toxicidade)",
+      "AINEs podem reduzir o efeito anti-hipertensor",
+      "Digoxina (hipocaliemia aumenta risco de arritmias)"
+    ]
+  },
+  {
+    "id": "amoxicilina-clavulanico",
+    "nome": "Amoxicilina + Ác. Clavulânico",
+    "classe": "Antibiótico · Betalactâmico",
+    "categoria": "antibioticos",
+    "mecanismoAcao": "Inibe a síntese da parede celular bacteriana (PBPs), enquanto o ácido clavulânico bloqueia betalactamases resistentes.",
+    "alerta": null,
+    "alertaIcone": null,
+    "posologia": "Adultos: 875/125 mg VO de 12/12h (ou 500/125 mg de 8/8h) durante 5 a 10 dias, no início das refeições.",
+    "indicacoes": [
+      "Pneumonia adquirida na comunidade",
+      "Rinossinusite bacteriana aguda e otite média",
+      "Infeções cutâneas e de tecidos moles"
+    ],
+    "contraindicacoes": [
+      "História de anafilaxia a penicilinas ou betalactâmicos",
+      "História prévia de icterícia colestática associada ao fármaco"
+    ],
+    "interacoes": [
+      "Varfarina (pode elevar o INR)",
+      "Metotrexato (redução da excreção renal)"
+    ]
+  },
+  {
+    "id": "enalapril",
+    "nome": "Enalapril",
+    "classe": "Anti-hipertensor · IECA",
+    "categoria": "anti-hipertensores",
+    "mecanismoAcao": "Inibe a enzima conversora da angiotensina (ECA), reduzindo angiotensina II e aldosterona, promovendo vasodilatação arterial e venosa.",
+    "alerta": "Atenção: Contraindicado na gravidez",
+    "alertaIcone": "warning",
+    "posologia": "Adultos: início 5 mg/dia VO; manutenção habitual 10 a 20 mg/dia em 1–2 tomas.",
+    "indicacoes": [
+      "Hipertensão arterial sistémica",
+      "Insuficiência cardíaca com FEVE reduzida",
+      "Nefropatia diabética com albuminúria"
+    ],
+    "contraindicacoes": [
+      "Gravidez (teratogénico)",
+      "História de angioedema por IECA",
+      "Estenose bilateral das artérias renais"
+    ],
+    "interacoes": [
+      "Suplementos de potássio e espironolactona (risco de hipercaliemia)",
+      "AINEs (risco de lesão renal aguda)"
+    ]
+  },
+  {
+    "id": "acido-acetilsalicilico",
+    "nome": "Ácido Acetilsalicílico (AAS)",
+    "classe": "Antiagregante · Analgésico",
+    "categoria": "analgesicos",
+    "mecanismoAcao": "Acetila irreversivelmente a ciclo-oxigenase 1 (COX-1) plaquetária, bloqueando a síntese de tromboxano A₂ e a agregação plaquetária.",
+    "alerta": "Atenção: Risco de hemorragia gástrica",
+    "alertaIcone": "warning",
+    "posologia": "SCA (ataque): 150–300 mg mastigado. Prevenção secundária: 75–100 mg VO 1x/dia.",
+    "indicacoes": [
+      "Infarto agudo do miocárdio e síndrome coronária aguda",
+      "Prevenção secundária de AVC isquémico"
+    ],
+    "contraindicacoes": [
+      "Úlcera péptica ativa ou hemorragia digestiva",
+      "Crianças com infeções virais (síndrome de Reye)"
+    ],
+    "interacoes": [
+      "Anticoagulantes orais (aumento do risco hemorrágico)",
+      "Ibuprofeno pode antagonizar o efeito antiplaquetário se tomado antes"
+    ]
+  },
+  {
+    "id": "artesunato-iv",
+    "nome": "Artesunato IV",
+    "classe": "Antimalárico · Derivado Artemisinina",
+    "categoria": "antimalaricos",
+    "mecanismoAcao": "Promove depuração ultrarrápida de todas as formas assexuadas intra-eritrocitárias de Plasmodium, incluindo anéis jovens.",
+    "alerta": "Atenção: Uso hospitalar em malária grave",
+    "alertaIcone": "emergency",
+    "posologia": "2,4 mg/kg IV (ou IM) às 0h, 12h e 24h, depois 1x/dia até tolerar esquema ACT oral completo.",
+    "indicacoes": [
+      "Malária grave por Plasmodium falciparum (1ª linha mundial)"
+    ],
+    "contraindicacoes": [
+      "Hipersensibilidade grave conhecida a derivados da artemisinina"
+    ],
+    "interacoes": [
+      "Vigiar hemólise tardia pós-artesunato nas 2–4 semanas seguintes"
+    ]
+  },
+  {
+    "id": "paracetamol",
+    "nome": "Paracetamol",
+    "classe": "Analgésico · Antipirético",
+    "categoria": "analgesicos",
+    "mecanismoAcao": "Inibe a síntese de prostaglandinas predominantemente no sistema nervoso central, produzindo analgesia e antipirese sem efeito antiplaquetário.",
+    "alerta": "Atenção: Máximo 4 g/dia (risco hepático)",
+    "alertaIcone": "warning",
+    "posologia": "Adultos: 500 a 1000 mg VO de 6/6h ou 8/8h (máximo 4 g/dia; ≤ 2 g/dia em hepatopatia).",
+    "indicacoes": [
+      "Dor ligeira a moderada",
+      "Controlo sintomático de febre"
+    ],
+    "contraindicacoes": [
+      "Insuficiência hepática grave ou hepatite aguda fulminante"
+    ],
+    "interacoes": [
+      "Álcool crónico aumenta risco de hepatotoxicidade (NAPQI)",
+      "Varfarina em uso prolongado pode aumentar o INR"
+    ]
+  },
+  {
+    "id": "salbutamol",
+    "nome": "Salbutamol",
+    "classe": "Broncodilatador · Beta-2 Agonista",
+    "categoria": "outros",
+    "mecanismoAcao": "Estimula seletivamente os recetores beta-2 adrenérgicos do músculo liso brônquico, elevando o AMPc e causando broncodilatação rápida.",
+    "alerta": "Atenção: Pode causar taquicardia e tremor",
+    "alertaIcone": "monitor_heart",
+    "posologia": "Inalador pressurizado: 100–200 mcg (1–2 inalações) em SOS ou em protocolo de crise aguda.",
+    "indicacoes": [
+      "Alívio de broncoespasmo agudo na asma brônquica",
+      "Exacerbações de DPOC"
+    ],
+    "contraindicacoes": [
+      "Hipersensibilidade ao fármaco (usar com precaução em taquiarritmias graves)"
+    ],
+    "interacoes": [
+      "Betabloqueadores não seletivos (antagonismo farmacológico)",
+      "Diuréticos podem potenciar hipocaliemia"
+    ]
+  }
+]
