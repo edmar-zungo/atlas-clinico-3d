@@ -1,12 +1,13 @@
-name: Build Android APK (Atlas Clínico 3D)
+name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -16,31 +17,22 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
-      - name: Setup Flutter (stable)
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - name: Generate Android project & configure offline 3D WebView
+      - name: Generate Android platform files
         run: |
           if [ ! -d "android" ]; then
             flutter create . --platforms=android --org com.atlasclinico --project-name atlas_clinico_3d
           fi
-          python3 - << 'PY'
-          path = "android/app/src/main/AndroidManifest.xml"
-          with open(path, "r", encoding="utf-8") as f:
-              xml = f.read()
-          xml = xml.replace('android:label="atlas_clinico_3d"', 'android:label="Atlas Clínico 3D"')
-          if 'android:usesCleartextTraffic' not in xml:
-              xml = xml.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
-          with open(path, "w", encoding="utf-8") as f:
-              f.write(xml)
-          PY
+          python3 scripts/patch_android_manifest.py
 
-      - name: Install dependencies & analyze
+      - name: Install dependencies and analyze
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos
@@ -48,7 +40,7 @@ jobs:
       - name: Build Universal Release APK
         run: flutter build apk --release
 
-      - name: Upload Release APK artifact
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: atlas-clinico-3d-release-apk
