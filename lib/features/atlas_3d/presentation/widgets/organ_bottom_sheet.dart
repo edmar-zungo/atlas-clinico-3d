@@ -163,7 +163,7 @@ class OrganBottomSheet extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Expanded(
+                const Expanded(
                   child: _StatPill(
                     icon: Icons.offline_pin_rounded,
                     iconColor: AppColors.onPrimaryContainer,
