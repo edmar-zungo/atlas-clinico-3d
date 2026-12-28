@@ -6,6 +6,7 @@ workflows:
     environment:
       flutter: stable
       java: 21
+      node: 20
     triggering:
       events:
         - push
@@ -14,14 +15,23 @@ workflows:
           include: true
           source: true
     scripts:
-      - name: Generate Android project & patch offline 3D WebView manifest
+      - name: Decompress Z-Anatomy GLBs to pure glTF 2.0 (100% offline without external meshopt decoder)
+        script: |
+          npm install -g @gltf-transform/cli@4
+          for f in assets/models/*.glb; do
+            echo "Converting $f to standard offline glTF 2.0..."
+            gltf-transform copy "$f" "$f"
+          done
+      - name: Generate Android project, dark splash & offline 3D manifest
         script: |
           if [ ! -d "android" ]; then
             flutter create . --platforms=android --org com.atlasclinico --project-name atlas_clinico_3d
           fi
           python3 scripts/patch_android_manifest.py
-      - name: Install Flutter dependendencies
-        script: flutter pub get
+      - name: Install Flutter dependencies & generate launcher icon
+        script: |
+          flutter pub get
+          dart run flutter_launcher_icons
       - name: Static analysis
         script: flutter analyze --no-fatal-infos
       - name: Build Universal Release APK
