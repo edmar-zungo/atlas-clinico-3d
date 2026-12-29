@@ -1,0 +1,79 @@
+version: 2.1
+
+jobs:
+  build-android-apk:
+    docker:
+      - image: ghcr.io/cirruslabs/flutter:stable
+    resource_class: large
+    steps:
+      - checkout
+
+      - run:
+          name: Ensure Java 21, Node 20 and Python 3 are available
+          command: |
+            sudo apt-get update -qq
+            if ! java -version 2>&1 | grep -q 'version "21'; then
+              sudo apt-get install -y -qq openjdk-21-jdk-headless
+              export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+              echo 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64' >> "$BASH_ENV"
+              echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> "$BASH_ENV"
+            fi
+            if ! command -v node >/dev/null 2>&1; then
+              curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+              sudo apt-get install -y -qq nodejs
+            fi
+            if ! command -v python3 >/dev/null 2>&1; then
+              sudo apt-get install -y -qq python3
+            fi
+
+      - run:
+          name: Decompress Z-Anatomy GLBs & assemble full-body + organs model
+          command: |
+            sudo npm install -g @gltf-transform/cli@4
+            for f in assets/models/*.glb; do
+              echo "Converting $f to standard offline glTF 2.0..."
+              gltf-transform copy "$f" "$f"
+            done
+            python3 scripts/make_skin_translucent.py
+            gltf-transform merge assets/models/skin.glb assets/models/body_base.glb assets/models/body_base_full.glb
+            mv assets/models/body_base_full.glb assets/models/body_base.glb
+            rm -f assets/models/skin.glb
+
+      - run:
+          name: Generate Android project, dark splash & offline 3D manifest
+          command: |
+            if [ ! -d "android" ]; then
+              flutter create . --platforms=android --org com.atlasclinico --project-name atlas_clinico_3d
+            fi
+            python3 scripts/patch_android_manifest.py
+
+      - restore_cache:
+          keys:
+            - v1-pub-gradle-{{ checksum "pubspec.yaml" }}
+            - v1-pub-gradle-
+
+      - run:
+          name: Install dependencies, generate launcher icon & analyze
+          command: |
+            flutter pub get
+            dart run flutter_launcher_icons
+            flutter analyze --no-fatal-infos
+
+      - run:
+          name: Build Release APK (arm64-v8a)
+          command: flutter build apk --release --target-platform android-arm64
+
+      - save_cache:
+          key: v1-pub-gradle-{{ checksum "pubspec.yaml" }}
+          paths:
+            - ~/.pub-cache
+            - ~/.gradle/caches
+
+      - store_artifacts:
+          path: build/app/outputs/flutter-apk/app-release.apk
+          destination: atlas-clinico-3d-release.apk
+
+workflows:
+  build-apk:
+    jobs:
+      - build-android-apk
