@@ -147,6 +147,7 @@ class _BodyViewer3DState extends State<BodyViewer3D>
   Widget build(BuildContext context) {
     if (widget.useReal3D && _supportsModelViewer) {
       final modelSrc = _activeModelAsset;
+      final isFullBody = widget.selectedSystem == 'todos';
       return Stack(
         fit: StackFit.expand,
         children: [
@@ -163,6 +164,11 @@ class _BodyViewer3DState extends State<BodyViewer3D>
             disableZoom: false,
             shadowIntensity: 0.7,
             exposure: 1.15,
+            cameraOrbit: isFullBody ? '0deg 82deg 135%' : '0deg 82deg 115%',
+            cameraTarget: isFullBody ? '0m 0.88m 0m' : 'auto auto auto',
+            fieldOfView: isFullBody ? '42deg' : '38deg',
+            minCameraOrbit: 'auto auto 45%',
+            maxCameraOrbit: 'auto auto 220%',
             innerModelViewerHtml: _buildHotspotsHtml(),
             relatedCss: _hotspotCss,
             javascriptChannels: {
@@ -223,9 +229,9 @@ class _BodyViewer3DState extends State<BodyViewer3D>
               children: [
                 Image.asset(
                   'assets/images/anatomy_3d_body.jpg',
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   alignment: Alignment.center,
-                  opacity: const AlwaysStoppedAnimation(0.92),
+                  opacity: const AlwaysStoppedAnimation(0.95),
                 ),
                 IgnorePointer(
                   child: DecoratedBox(

@@ -15,13 +15,17 @@ workflows:
           include: true
           source: true
     scripts:
-      - name: Decompress Z-Anatomy GLBs to pure glTF 2.0 (100% offline without external meshopt decoder)
+      - name: Decompress Z-Anatomy GLBs & assemble full-body + organs model (100% offline)
         script: |
           npm install -g @gltf-transform/cli@4
           for f in assets/models/*.glb; do
             echo "Converting $f to standard offline glTF 2.0..."
             gltf-transform copy "$f" "$f"
           done
+          python3 scripts/make_skin_translucent.py
+          gltf-transform merge assets/models/skin.glb assets/models/body_base.glb assets/models/body_base_full.glb
+          mv assets/models/body_base_full.glb assets/models/body_base.glb
+          rm -f assets/models/skin.glb
       - name: Generate Android project, dark splash & offline 3D manifest
         script: |
           if [ ! -d "android" ]; then
