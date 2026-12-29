@@ -5,8 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../core/providers/clinical_providers.dart';
 import '../../../core/utils/clinical_icons.dart';
+import '../../mind_maps/domain/disease_model.dart';
+import '../domain/flashcard_model.dart';
 
-/// Ecrã 6 (Stitch): A Minha Revisão — Progresso de Estudo, Flashcards e Favoritos Offline.
+enum _DeckFilter { todos, aRever, doencas, farmacos, alarme }
+
+/// Ecrã 6: A Minha Revisão — Progresso real (sem mocks) e Flashcards dinâmicos
+/// gerados para todas as doenças e fármacos, com filtro contextual.
 class RevisionScreen extends ConsumerStatefulWidget {
   const RevisionScreen({super.key});
 
@@ -17,34 +22,75 @@ class RevisionScreen extends ConsumerStatefulWidget {
 class _RevisionScreenState extends ConsumerState<RevisionScreen> {
   int _cardIndex = 0;
   bool _showAnswer = false;
+  _DeckFilter _deckFilter = _DeckFilter.todos;
+
+  List<FlashcardModel> _filteredDeck({
+    required List<FlashcardModel> allCards,
+    required Set<String> masteredIds,
+    required String? diseaseFilterId,
+  }) {
+    var list = allCards;
+    if (diseaseFilterId != null) {
+      list = list.where((c) => c.doencaId == diseaseFilterId).toList();
+    }
+    return switch (_deckFilter) {
+      _DeckFilter.todos => list,
+      _DeckFilter.aRever =>
+        list.where((c) => !masteredIds.contains(c.id)).toList(),
+      _DeckFilter.doencas =>
+        list.where((c) => c.contexto == 'doenca').toList(),
+      _DeckFilter.farmacos =>
+        list.where((c) => c.contexto == 'farmaco').toList(),
+      _DeckFilter.alarme => list.where((c) => c.contexto == 'alarme').toList(),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     final diseases = ref.watch(diseasesProvider);
-    final flashcards = ref.watch(flashcardsProvider);
+    final allFlashcards = ref.watch(flashcardsProvider);
     final studyState = ref.watch(studyStateProvider);
+    final diseaseFilterId = ref.watch(revisionDiseaseFilterProvider);
     final textTheme = Theme.of(context).textTheme;
 
-    final totalMaps = diseases.isEmpty ? 1 : diseases.length;
+    // Estatísticas 100% reais (sem valores mockados)
+    final totalMaps = diseases.length;
     final studiedCount = studyState.studiedDiseaseIds
         .where((id) => diseases.any((d) => d.id == id))
         .length;
-    final progress = (studiedCount / totalMaps).clamp(0.0, 1.0);
+    final progress = totalMaps == 0 ? 0.0 : (studiedCount / totalMaps);
     final percentInt = (progress * 100).round();
 
     final favoritesCount = studyState.favoriteDiseaseIds.length +
         studyState.favoriteOrganIds.length;
+    final masteredCount = studyState.masteredFlashcardIds
+        .where((id) => allFlashcards.any((c) => c.id == id))
+        .length;
 
-    final currentCard = flashcards.isNotEmpty
-        ? flashcards[_cardIndex % flashcards.length]
-        : null;
+    final filteredCards = _filteredDeck(
+      allCards: allFlashcards,
+      masteredIds: studyState.masteredFlashcardIds,
+      diseaseFilterId: diseaseFilterId,
+    );
 
-    final recentMaps = diseases
-        .where(
-          (d) =>
-              studyState.studiedDiseaseIds.contains(d.id) ||
-              studyState.favoriteDiseaseIds.contains(d.id),
-        )
+    final safeIndex =
+        filteredCards.isEmpty ? 0 : _cardIndex % filteredCards.length;
+    final currentCard =
+        filteredCards.isNotEmpty ? filteredCards[safeIndex] : null;
+    final isCurrentMastered = currentCard != null &&
+        studyState.masteredFlashcardIds.contains(currentCard.id);
+
+    final activeDiseaseName = diseaseFilterId == null
+        ? null
+        : diseases
+            .where((d) => d.id == diseaseFilterId)
+            .map((d) => d.nome)
+            .firstOrNull;
+
+    // Consultados recentemente (100% baseado no histórico real do utilizador)
+    final recentMaps = studyState.recentDiseaseIds
+        .map((id) => diseases.where((d) => d.id == id).firstOrNull)
+        .whereType<DiseaseModel>()
         .toList();
 
     return Scaffold(
@@ -52,14 +98,14 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 112),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
           children: [
-            // 1. Header with Circular Progress Ring
+            // 1. Header com Progresso Real
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: AppColors.surfaceContainer,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.outline),
               ),
               child: Row(
@@ -71,7 +117,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                         Text('A Minha Revisão', style: textTheme.headlineLarge),
                         const SizedBox(height: 6),
                         Text(
-                          '$percentInt% Concluído',
+                          '$percentInt% dos mapas concluídos',
                           style: textTheme.bodyMedium?.copyWith(
                             color: AppColors.primary,
                             fontWeight: FontWeight.w600,
@@ -79,21 +125,25 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '$studiedCount / $totalMaps Mapas Estudados',
+                          '$studiedCount de $totalMaps mapas marcados como estudados',
                           style: textTheme.bodySmall,
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(
-                    width: 78,
-                    height: 78,
-                    child: CustomPaint(
-                      painter: _ProgressRingPainter(progress: progress),
-                      child: Center(
-                        child: Text(
-                          '$percentInt%',
-                          style: textTheme.labelLarge,
+                  const SizedBox(width: 12),
+                  Semantics(
+                    label: '$percentInt por cento concluído',
+                    child: SizedBox(
+                      width: 72,
+                      height: 72,
+                      child: CustomPaint(
+                        painter: _ProgressRingPainter(progress: progress),
+                        child: Center(
+                          child: Text(
+                            '$percentInt%',
+                            style: textTheme.labelLarge,
+                          ),
                         ),
                       ),
                     ),
@@ -101,9 +151,9 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 14),
 
-            // 2. Quick Stats Row (3 Minimal Tiles)
+            // 2. Estatísticas Reais (3 blocos: Favoritos, Flashcards, Dominados)
             Row(
               children: [
                 Expanded(
@@ -119,200 +169,358 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                   child: _QuickStatTile(
                     icon: Icons.style_rounded,
                     iconColor: AppColors.secondary,
-                    value: '${flashcards.length}',
+                    value: '${allFlashcards.length}',
                     label: 'Flashcards',
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Expanded(
+                Expanded(
                   child: _QuickStatTile(
-                    icon: Icons.offline_pin_rounded,
+                    icon: Icons.verified_rounded,
                     iconColor: AppColors.success,
-                    value: '100%',
-                    label: 'Offline',
+                    value: '$masteredCount',
+                    label: 'Dominados',
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 24),
 
-            // 3. Interactive Flashcard Deck Preview
-            if (currentCard != null) ...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Flashcard em Destaque', style: textTheme.titleMedium),
+            // 3. Baralho de Flashcards Dinâmico & Contextual
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Flashcards de Estudo', style: textTheme.titleMedium),
+                if (filteredCards.isNotEmpty)
                   Text(
-                    '${(_cardIndex % flashcards.length) + 1} de ${flashcards.length}',
+                    '${safeIndex + 1} de ${filteredCards.length}',
                     style: textTheme.labelSmall?.copyWith(
                       color: AppColors.secondary,
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  // Background tilted deck card
-                  Positioned.fill(
-                    top: -4,
-                    left: 10,
-                    right: 10,
-                    child: Transform.rotate(
-                      angle: -0.032,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.outline),
-                        ),
-                      ),
-                    ),
+              ],
+            ),
+            const SizedBox(height: 10),
+
+            // Chip de filtro de doença ativa (quando aberto a partir de um Mapa Mental)
+            if (activeDiseaseName != null) ...[
+              Align(
+                alignment: Alignment.centerLeft,
+                child: InputChip(
+                  label: Text('Contexto: $activeDiseaseName'),
+                  labelStyle: textTheme.labelSmall?.copyWith(
+                    color: AppColors.onPrimaryContainer,
                   ),
-                  // Active elevated flashcard
-                  Transform.rotate(
-                    angle: 0.014,
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceContainer,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppColors.outline),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primaryContainer,
-                                  borderRadius: BorderRadius.circular(9999),
-                                ),
-                                child: Text(
-                                  currentCard.categoria,
-                                  style: textTheme.labelSmall?.copyWith(
-                                    color: AppColors.onPrimaryContainer,
-                                  ),
-                                ),
-                              ),
-                              const Icon(
-                                Icons.style_rounded,
-                                size: 20,
-                                color: AppColors.onSurfaceVariant,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            currentCard.pergunta,
-                            style: textTheme.headlineMedium,
-                          ),
-                          AnimatedCrossFade(
-                            firstChild: const SizedBox.shrink(),
-                            secondChild: Container(
-                              width: double.infinity,
-                              margin: const EdgeInsets.only(top: 14),
-                              padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                color: AppColors.secondaryContainer
-                                    .withValues(alpha: 0.4),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: AppColors.pharmaIndigo
-                                      .withValues(alpha: 0.45),
-                                ),
-                              ),
-                              child: Text(
-                                currentCard.resposta,
-                                style: textTheme.bodyMedium,
-                              ),
-                            ),
-                            crossFadeState: _showAnswer
-                                ? CrossFadeState.showSecond
-                                : CrossFadeState.showFirst,
-                            duration: const Duration(milliseconds: 180),
-                          ),
-                          const SizedBox(height: 18),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: () => setState(() {
-                                      _cardIndex = (_cardIndex - 1 +
-                                              flashcards.length) %
-                                          flashcards.length;
-                                      _showAnswer = false;
-                                    }),
-                                    icon: const Icon(
-                                      Icons.chevron_left_rounded,
-                                    ),
-                                    tooltip: 'Anterior',
-                                  ),
-                                  IconButton(
-                                    onPressed: () => setState(() {
-                                      _cardIndex =
-                                          (_cardIndex + 1) % flashcards.length;
-                                      _showAnswer = false;
-                                    }),
-                                    icon: const Icon(
-                                      Icons.chevron_right_rounded,
-                                    ),
-                                    tooltip: 'Próximo',
-                                  ),
-                                ],
-                              ),
-                              FilledButton(
-                                onPressed: () => setState(
-                                  () => _showAnswer = !_showAnswer,
-                                ),
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: AppColors.primary,
-                                  foregroundColor: AppColors.onPrimary,
-                                  shape: const StadiumBorder(),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 18,
-                                    vertical: 10,
-                                  ),
-                                ),
-                                child: Text(
-                                  _showAnswer
-                                      ? 'Ocultar Resposta'
-                                      : 'Mostrar Resposta',
-                                  style: textTheme.labelMedium?.copyWith(
-                                    color: AppColors.onPrimary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                  backgroundColor: AppColors.primaryContainer,
+                  deleteIconColor: AppColors.onPrimaryContainer,
+                  side: BorderSide(
+                    color: AppColors.primary.withValues(alpha: 0.4),
                   ),
-                ],
+                  onDeleted: () {
+                    ref.read(revisionDiseaseFilterProvider.notifier).state =
+                        null;
+                    setState(() {
+                      _cardIndex = 0;
+                      _showAnswer = false;
+                    });
+                  },
+                ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 8),
             ],
 
-            // 4. Recently Studied Clinical Mind Maps (Horizontal List)
+            // Filtros de contexto
+            SizedBox(
+              height: 34,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  _ContextChip(
+                    label: 'Todos',
+                    active: _deckFilter == _DeckFilter.todos,
+                    onTap: () => setState(() {
+                      _deckFilter = _DeckFilter.todos;
+                      _cardIndex = 0;
+                      _showAnswer = false;
+                    }),
+                  ),
+                  const SizedBox(width: 8),
+                  _ContextChip(
+                    label: 'A Rever',
+                    active: _deckFilter == _DeckFilter.aRever,
+                    onTap: () => setState(() {
+                      _deckFilter = _DeckFilter.aRever;
+                      _cardIndex = 0;
+                      _showAnswer = false;
+                    }),
+                  ),
+                  const SizedBox(width: 8),
+                  _ContextChip(
+                    label: 'Doenças',
+                    active: _deckFilter == _DeckFilter.doencas,
+                    onTap: () => setState(() {
+                      _deckFilter = _DeckFilter.doencas;
+                      _cardIndex = 0;
+                      _showAnswer = false;
+                    }),
+                  ),
+                  const SizedBox(width: 8),
+                  _ContextChip(
+                    label: 'Farmacologia',
+                    active: _deckFilter == _DeckFilter.farmacos,
+                    onTap: () => setState(() {
+                      _deckFilter = _DeckFilter.farmacos;
+                      _cardIndex = 0;
+                      _showAnswer = false;
+                    }),
+                  ),
+                  const SizedBox(width: 8),
+                  _ContextChip(
+                    label: 'Sinais de Alarme',
+                    active: _deckFilter == _DeckFilter.alarme,
+                    onTap: () => setState(() {
+                      _deckFilter = _DeckFilter.alarme;
+                      _cardIndex = 0;
+                      _showAnswer = false;
+                    }),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // Cartão de Flashcard limpo (sem rotação artificial)
+            if (currentCard == null)
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceContainer,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.outline),
+                ),
+                child: Column(
+                  children: [
+                    const Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 32,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      'Todos os cartões deste filtro foram dominados.',
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => setState(() {
+                        _deckFilter = _DeckFilter.todos;
+                        _cardIndex = 0;
+                      }),
+                      child: const Text('Ver todos os cartões'),
+                    ),
+                  ],
+                ),
+              )
+            else
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceContainer,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: isCurrentMastered
+                        ? AppColors.primary.withValues(alpha: 0.6)
+                        : AppColors.outline,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: currentCard.contexto == 'alarme'
+                                  ? AppColors.errorContainer
+                                  : (currentCard.contexto == 'farmaco'
+                                      ? AppColors.secondaryContainer
+                                      : AppColors.primaryContainer),
+                              borderRadius: BorderRadius.circular(9999),
+                            ),
+                            child: Text(
+                              currentCard.categoria,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: currentCard.contexto == 'alarme'
+                                    ? AppColors.onErrorContainer
+                                    : (currentCard.contexto == 'farmaco'
+                                        ? AppColors.onSecondaryContainer
+                                        : AppColors.onPrimaryContainer),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        if (currentCard.doencaId != null)
+                          TextButton.icon(
+                            onPressed: () => context
+                                .push('/mind-map/${currentCard.doencaId}'),
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            icon: const Icon(
+                              Icons.open_in_new_rounded,
+                              size: 14,
+                            ),
+                            label: Text(
+                              'Ver Mapa',
+                              style: textTheme.labelSmall?.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      currentCard.pergunta,
+                      style: textTheme.headlineMedium,
+                    ),
+                    AnimatedCrossFade(
+                      firstChild: const SizedBox.shrink(),
+                      secondChild: Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.only(top: 14),
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.outline),
+                        ),
+                        child: Text(
+                          currentCard.resposta,
+                          style: textTheme.bodyMedium,
+                        ),
+                      ),
+                      crossFadeState: _showAnswer
+                          ? CrossFadeState.showSecond
+                          : CrossFadeState.showFirst,
+                      duration: const Duration(milliseconds: 160),
+                    ),
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => setState(() {
+                            _cardIndex =
+                                (safeIndex - 1 + filteredCards.length) %
+                                    filteredCards.length;
+                            _showAnswer = false;
+                          }),
+                          icon: const Icon(Icons.chevron_left_rounded),
+                          tooltip: 'Cartão anterior',
+                        ),
+                        IconButton(
+                          onPressed: () => setState(() {
+                            _cardIndex = (safeIndex + 1) % filteredCards.length;
+                            _showAnswer = false;
+                          }),
+                          icon: const Icon(Icons.chevron_right_rounded),
+                          tooltip: 'Próximo cartão',
+                        ),
+                        const Spacer(),
+                        if (_showAnswer) ...[
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              ref
+                                  .read(studyStateProvider.notifier)
+                                  .toggleMasteredFlashcard(currentCard.id);
+                            },
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: isCurrentMastered
+                                  ? AppColors.primary
+                                  : AppColors.onSurface,
+                              side: BorderSide(
+                                color: isCurrentMastered
+                                    ? AppColors.primary
+                                    : AppColors.outline,
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 10,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            icon: Icon(
+                              isCurrentMastered
+                                  ? Icons.verified_rounded
+                                  : Icons.check_rounded,
+                              size: 16,
+                            ),
+                            label: Text(
+                              isCurrentMastered ? 'Dominado' : 'Dominei',
+                              style: textTheme.labelMedium?.copyWith(
+                                color: isCurrentMastered
+                                    ? AppColors.primary
+                                    : AppColors.onSurface,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        FilledButton(
+                          onPressed: () =>
+                              setState(() => _showAnswer = !_showAnswer),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: AppColors.onPrimary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                          ),
+                          child: Text(
+                            _showAnswer ? 'Ocultar' : 'Mostrar Resposta',
+                            style: textTheme.labelMedium?.copyWith(
+                              color: AppColors.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 24),
+
+            // 4. Consultados Recentemente (100% histórico real)
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Estudados Recentemente', style: textTheme.titleMedium),
+                Text('Consultados Recentemente', style: textTheme.titleMedium),
                 GestureDetector(
                   onTap: () => context.go('/maps'),
                   child: Text(
-                    'Ver todos',
+                    'Ver catálogo',
                     style: textTheme.labelSmall?.copyWith(
                       color: AppColors.primary,
                     ),
@@ -321,91 +529,118 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            SizedBox(
-              height: 126,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: recentMaps.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 12),
-                itemBuilder: (context, index) {
-                  final disease = recentMaps[index];
-                  final isFav =
-                      studyState.favoriteDiseaseIds.contains(disease.id);
-
-                  return Material(
-                    color: AppColors.surfaceContainer,
-                    borderRadius: BorderRadius.circular(16),
-                    child: InkWell(
-                      onTap: () => context.push('/mind-map/${disease.id}'),
-                      borderRadius: BorderRadius.circular(16),
-                      child: Container(
-                        width: 176,
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.outline),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  width: 34,
-                                  height: 34,
-                                  decoration: BoxDecoration(
-                                    color: disease.urgencia
-                                        ? AppColors.errorContainer
-                                        : AppColors.primaryContainer,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Icon(
-                                    clinicalIconFromName(disease.icone),
-                                    size: 18,
-                                    color: disease.urgencia
-                                        ? AppColors.onErrorContainer
-                                        : AppColors.onPrimaryContainer,
-                                  ),
-                                ),
-                                Icon(
-                                  isFav
-                                      ? Icons.bookmark_rounded
-                                      : Icons.bookmark_border_rounded,
-                                  size: 18,
-                                  color: isFav
-                                      ? AppColors.primary
-                                      : AppColors.onSurfaceVariant,
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  disease.nome,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: textTheme.labelLarge,
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  disease.sistemaLabel,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+            if (recentMaps.isEmpty)
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.outline),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.history_rounded,
+                      color: AppColors.onSurfaceVariant,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Ainda não abriste nenhum mapa clínico. Explora um órgão no Atlas 3D ou abre um mapa no catálogo.',
+                        style: textTheme.bodySmall,
                       ),
                     ),
-                  );
-                },
+                  ],
+                ),
+              )
+            else
+              SizedBox(
+                height: 120,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: recentMaps.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 10),
+                  itemBuilder: (context, index) {
+                    final disease = recentMaps[index];
+                    final isFav =
+                        studyState.favoriteDiseaseIds.contains(disease.id);
+
+                    return Material(
+                      color: AppColors.surfaceContainer,
+                      borderRadius: BorderRadius.circular(14),
+                      child: InkWell(
+                        onTap: () => context.push('/mind-map/${disease.id}'),
+                        borderRadius: BorderRadius.circular(14),
+                        child: Container(
+                          width: 172,
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: AppColors.outline),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                    width: 34,
+                                    height: 34,
+                                    decoration: BoxDecoration(
+                                      color: disease.urgencia
+                                          ? AppColors.errorContainer
+                                          : AppColors.primaryContainer,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Icon(
+                                      clinicalIconFromName(disease.icone),
+                                      size: 18,
+                                      color: disease.urgencia
+                                          ? AppColors.onErrorContainer
+                                          : AppColors.onPrimaryContainer,
+                                    ),
+                                  ),
+                                  Icon(
+                                    isFav
+                                        ? Icons.bookmark_rounded
+                                        : Icons.bookmark_border_rounded,
+                                    size: 18,
+                                    color: isFav
+                                        ? AppColors.primary
+                                        : AppColors.onSurfaceVariant,
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    disease.nome,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: textTheme.labelLarge,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    disease.sistemaLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
             const SizedBox(height: 24),
 
             // 5. Créditos & Licenças Open Source (CC BY-SA 4.0)
@@ -413,7 +648,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: AppColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.outline),
               ),
               child: Row(
@@ -422,7 +657,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                   const Icon(
                     Icons.info_outline_rounded,
                     size: 18,
-                    color: AppColors.primary,
+                    color: AppColors.onSurfaceVariant,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -437,7 +672,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Anatomia 3D derivada de Z-Anatomy e BodyParts3D (DBCLS), otimizada para visualização offline.',
+                          'Anatomia 3D derivada de Z-Anatomy e BodyParts3D (DBCLS).',
                           style: textTheme.bodySmall,
                         ),
                       ],
@@ -447,6 +682,42 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ContextChip extends StatelessWidget {
+  const _ContextChip({
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(9999),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? AppColors.primary : AppColors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(9999),
+          border: active ? null : Border.all(color: AppColors.outline),
+        ),
+        child: Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color:
+                    active ? AppColors.onPrimary : AppColors.onSurfaceVariant,
+              ),
         ),
       ),
     );
@@ -474,12 +745,12 @@ class _QuickStatTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainer,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.outline),
       ),
       child: Column(
         children: [
-          Icon(icon, size: 20, color: iconColor),
+          Icon(icon, size: 19, color: iconColor),
           const SizedBox(height: 6),
           Text(value, style: textTheme.titleMedium),
           const SizedBox(height: 2),
@@ -502,7 +773,7 @@ class _ProgressRingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const strokeWidth = 7.0;
+    const strokeWidth = 6.5;
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
 

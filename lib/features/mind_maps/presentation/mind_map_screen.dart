@@ -4,12 +4,11 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../core/providers/clinical_providers.dart';
 import '../../../core/utils/clinical_icons.dart';
-import '../../../core/widgets/offline_badge.dart';
 import '../domain/disease_model.dart';
 import 'widgets/disease_tabs.dart';
 import 'widgets/interactive_node_tree.dart';
 
-/// Ecrã 3 (Stitch): Mapa Mental Clínico Visual (Detalhe da Doença).
+/// Ecrã 3: Mapa Mental Clínico Visual (Detalhe da Doença).
 class MindMapScreen extends ConsumerStatefulWidget {
   const MindMapScreen({
     super.key,
@@ -24,6 +23,18 @@ class MindMapScreen extends ConsumerStatefulWidget {
 
 class _MindMapScreenState extends ConsumerState<MindMapScreen> {
   int _selectedTab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        ref
+            .read(studyStateProvider.notifier)
+            .recordDiseaseOpened(widget.diseaseId);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,188 +53,150 @@ class _MindMapScreenState extends ConsumerState<MindMapScreen> {
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface.withValues(alpha: 0.94),
+        backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         bottom: const PreferredSize(
           preferredSize: Size.fromHeight(1),
           child: Divider(height: 1, color: AppColors.outline),
         ),
-        leadingWidth: 64,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: Center(
-            child: InkWell(
-              onTap: () => context.pop(),
-              borderRadius: BorderRadius.circular(9999),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.outline),
-                ),
-                child: const Icon(Icons.arrow_back_rounded, size: 20),
-              ),
-            ),
-          ),
+        leading: IconButton(
+          onPressed: () => context.pop(),
+          tooltip: 'Voltar',
+          icon: const Icon(Icons.arrow_back_rounded),
         ),
         title: Text(
           disease.nome,
           style: textTheme.headlineLarge,
         ),
         actions: [
-          const OfflineBadge(label: 'Offline', usePinIcon: true),
-          const SizedBox(width: 8),
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: InkWell(
-              onTap: () => ref
-                  .read(studyStateProvider.notifier)
-                  .toggleFavoriteDisease(disease.id),
-              borderRadius: BorderRadius.circular(9999),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.outline),
-                ),
-                child: Icon(
-                  isFavorite
-                      ? Icons.bookmark_rounded
-                      : Icons.bookmark_border_rounded,
-                  size: 20,
-                  color:
-                      isFavorite ? AppColors.primary : AppColors.onSurface,
-                ),
-              ),
+          IconButton(
+            onPressed: () => ref
+                .read(studyStateProvider.notifier)
+                .toggleFavoriteDisease(disease.id),
+            tooltip: isFavorite ? 'Remover dos favoritos' : 'Guardar',
+            icon: Icon(
+              isFavorite
+                  ? Icons.bookmark_rounded
+                  : Icons.bookmark_border_rounded,
+              color: isFavorite ? AppColors.primary : AppColors.onSurface,
             ),
           ),
+          const SizedBox(width: 4),
         ],
       ),
-      body: Stack(
+      body: Column(
         children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 112),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Hero Summary Card
-                _HeroSummaryCard(disease: disease),
-                const SizedBox(height: 20),
-
-                // Segmented Tab Bar
-                DiseaseTabs(
-                  selectedIndex: _selectedTab,
-                  onChanged: (i) => setState(() => _selectedTab = i),
-                ),
-                const SizedBox(height: 20),
-
-                // Tab Panel Content
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 180),
-                  child: switch (_selectedTab) {
-                    0 => InteractiveNodeTree(
-                        key: const ValueKey('mapa'),
-                        disease: disease,
-                      ),
-                    1 => _SymptomsPanel(
-                        key: const ValueKey('sintomas'),
-                        disease: disease,
-                      ),
-                    2 => _DiagnosisPanel(
-                        key: const ValueKey('diagnostico'),
-                        disease: disease,
-                      ),
-                    _ => _TreatmentPanel(
-                        key: const ValueKey('tratamento'),
-                        disease: disease,
-                      ),
-                  },
-                ),
-              ],
-            ),
-          ),
-
-          // Floating Bottom Action Bar
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: EdgeInsets.fromLTRB(
-                16,
-                16,
-                16,
-                MediaQuery.of(context).padding.bottom + 16,
-              ),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    AppColors.surface.withValues(alpha: 0.0),
-                    AppColors.surface.withValues(alpha: 0.95),
-                    AppColors.surface,
-                  ],
-                ),
-              ),
-              child: Row(
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () => ref
-                          .read(studyStateProvider.notifier)
-                          .toggleStudied(disease.id),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: isStudied
-                            ? AppColors.primaryContainer
-                            : AppColors.primary,
-                        foregroundColor: isStudied
-                            ? AppColors.onPrimaryContainer
-                            : AppColors.onPrimary,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: const StadiumBorder(),
-                      ),
-                      icon: Icon(
-                        isStudied
-                            ? Icons.verified_rounded
-                            : Icons.check_circle_outline_rounded,
-                        size: 20,
-                      ),
-                      label: Text(
-                        isStudied ? 'Estudado' : 'Marcar como Estudado',
-                        style: textTheme.labelLarge?.copyWith(
-                          color: isStudied
-                              ? AppColors.onPrimaryContainer
-                              : AppColors.onPrimary,
-                        ),
-                      ),
-                    ),
+                  _HeroSummaryCard(disease: disease),
+                  const SizedBox(height: 18),
+                  DiseaseTabs(
+                    selectedIndex: _selectedTab,
+                    onChanged: (i) => setState(() => _selectedTab = i),
                   ),
-                  const SizedBox(width: 12),
-                  OutlinedButton.icon(
-                    onPressed: () => context.go('/revision'),
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.surfaceContainer,
-                      foregroundColor: AppColors.onSurface,
-                      side: const BorderSide(color: AppColors.outline),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 14,
-                      ),
-                      shape: const StadiumBorder(),
-                    ),
-                    icon: const Icon(Icons.style_rounded, size: 18),
-                    label: Text(
-                      'Flashcards',
-                      style: textTheme.labelLarge,
-                    ),
+                  const SizedBox(height: 18),
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 160),
+                    child: switch (_selectedTab) {
+                      0 => InteractiveNodeTree(
+                          key: const ValueKey('mapa'),
+                          disease: disease,
+                        ),
+                      1 => _SymptomsPanel(
+                          key: const ValueKey('sintomas'),
+                          disease: disease,
+                        ),
+                      2 => _DiagnosisPanel(
+                          key: const ValueKey('diagnostico'),
+                          disease: disease,
+                        ),
+                      _ => _TreatmentPanel(
+                          key: const ValueKey('tratamento'),
+                          disease: disease,
+                        ),
+                    },
                   ),
                 ],
               ),
+            ),
+          ),
+
+          // Grounded Bottom Action Bar
+          Container(
+            decoration: const BoxDecoration(
+              color: AppColors.surfaceContainerLow,
+              border: Border(
+                top: BorderSide(color: AppColors.outline, width: 1),
+              ),
+            ),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              12,
+              16,
+              MediaQuery.of(context).padding.bottom + 12,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => ref
+                        .read(studyStateProvider.notifier)
+                        .toggleStudied(disease.id),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: isStudied
+                          ? AppColors.primaryContainer
+                          : AppColors.primary,
+                      foregroundColor: isStudied
+                          ? AppColors.onPrimaryContainer
+                          : AppColors.onPrimary,
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: Icon(
+                      isStudied
+                          ? Icons.verified_rounded
+                          : Icons.check_circle_outline_rounded,
+                      size: 19,
+                    ),
+                    label: Text(
+                      isStudied ? 'Estudado' : 'Marcar como Estudado',
+                      style: textTheme.labelLarge?.copyWith(
+                        color: isStudied
+                            ? AppColors.onPrimaryContainer
+                            : AppColors.onPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    ref.read(revisionDiseaseFilterProvider.notifier).state =
+                        disease.id;
+                    context.go('/revision');
+                  },
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: AppColors.surfaceContainer,
+                    foregroundColor: AppColors.onSurface,
+                    side: const BorderSide(color: AppColors.outline),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 13,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.style_rounded, size: 18),
+                  label: Text('Flashcards', style: textTheme.labelLarge),
+                ),
+              ],
             ),
           ),
         ],
@@ -244,39 +217,36 @@ class _HeroSummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primaryContainer.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.35),
-        ),
+        color: AppColors.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.outline),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (disease.imagemAsset != null)
             ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               child: Image.asset(
                 disease.imagemAsset!,
-                width: 64,
-                height: 64,
+                width: 60,
+                height: 60,
                 fit: BoxFit.cover,
               ),
             )
           else
             Container(
-              width: 64,
-              height: 64,
+              width: 56,
+              height: 56,
               decoration: BoxDecoration(
                 color: disease.urgencia
                     ? AppColors.errorContainer
                     : AppColors.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.outline),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                 clinicalIconFromName(disease.icone),
-                size: 30,
+                size: 26,
                 color: disease.urgencia
                     ? AppColors.onErrorContainer
                     : AppColors.onPrimaryContainer,
@@ -290,7 +260,7 @@ class _HeroSummaryCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
-                    vertical: 4,
+                    vertical: 3,
                   ),
                   decoration: BoxDecoration(
                     color: disease.urgencia
@@ -312,7 +282,7 @@ class _HeroSummaryCard extends StatelessWidget {
                   disease.resumo,
                   style: textTheme.bodySmall?.copyWith(
                     color: AppColors.onSurface,
-                    height: 1.4,
+                    height: 1.45,
                   ),
                 ),
               ],
@@ -342,9 +312,9 @@ class _SymptomsPanel extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: s.alarme
-                  ? AppColors.errorContainer.withValues(alpha: 0.35)
+                  ? AppColors.errorContainer.withValues(alpha: 0.4)
                   : AppColors.surfaceContainer,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: s.alarme
                     ? AppColors.coralRed.withValues(alpha: 0.5)
@@ -402,7 +372,7 @@ class _SymptomsPanel extends StatelessWidget {
         if (disease.sinaisAlarme.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
-            'Red Flags (Sinais de Alarme)',
+            'Sinais de Alarme (Red Flags)',
             style: textTheme.titleMedium?.copyWith(
               color: AppColors.onErrorContainer,
             ),
@@ -459,7 +429,7 @@ class _DiagnosisPanel extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.surfaceContainer,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.outline),
               ),
               child: Column(
@@ -511,8 +481,8 @@ class _TreatmentPanel extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.secondaryContainer.withValues(alpha: 0.25),
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.secondaryContainer.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: AppColors.pharmaIndigo.withValues(alpha: 0.45),
                 ),

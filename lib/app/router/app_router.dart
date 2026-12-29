@@ -8,9 +8,9 @@ import '../../features/pharmacology/presentation/pharmacology_screen.dart';
 import '../../features/revision/presentation/revision_screen.dart';
 import '../../features/search/presentation/global_search_screen.dart';
 
-/// Configuração declarativa de rotas com GoRouter:
-/// - Shell principal com 4 separadores (Atlas 3D, Mapas, Fármacos, Revisão)
-/// - Deep links internos para /search e /mind-map/:id
+/// Configuração declarativa de rotas com GoRouter.
+/// Usa `bottomNavigationBar` nativa no Scaffold raiz para que qualquer modal
+/// aberto com `useRootNavigator: true` apareça sempre acima da navegação.
 final GoRouter appRouter = GoRouter(
   initialLocation: '/atlas',
   routes: [
@@ -75,25 +75,15 @@ class _MainShellScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
-      body: Stack(
-        children: [
-          navigationShell,
-          Positioned(
-            left: 16,
-            right: 16,
-            bottom: MediaQuery.of(context).padding.bottom + 12,
-            child: AppBottomNav(
-              currentIndex: navigationShell.currentIndex,
-              onTap: (index) {
-                navigationShell.goBranch(
-                  index,
-                  initialLocation: index == navigationShell.currentIndex,
-                );
-              },
-            ),
-          ),
-        ],
+      body: navigationShell,
+      bottomNavigationBar: AppBottomNav(
+        currentIndex: navigationShell.currentIndex,
+        onTap: (index) {
+          navigationShell.goBranch(
+            index,
+            initialLocation: index == navigationShell.currentIndex,
+          );
+        },
       ),
     );
   }

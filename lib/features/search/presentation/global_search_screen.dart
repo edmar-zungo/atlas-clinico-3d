@@ -183,7 +183,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '$totalResults resultados instantâneos (Offline)',
+                        '$totalResults resultados encontrados',
                         style: textTheme.labelMedium?.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -203,7 +203,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 36),
                       child: Center(
                         child: Text(
-                          'Sem resultados offline para "${_controller.text}".',
+                          'Sem resultados para "${_controller.text}".',
                           style: textTheme.bodyMedium?.copyWith(
                             color: AppColors.onSurfaceVariant,
                           ),

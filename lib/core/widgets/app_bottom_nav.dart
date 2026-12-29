@@ -1,9 +1,7 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 
-/// Barra de navegação inferior flutuante com 4 destinos principais:
-/// Atlas 3D, Mapas, Fármacos (destaque Índigo) e Revisão.
+/// Barra de navegação inferior fixa e sóbria (sem cápsula flutuante sobre conteúdo).
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     super.key,
@@ -42,17 +40,17 @@ class AppBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLow.withValues(alpha: 0.95),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.outline, width: 1),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceContainerLow,
+        border: Border(
+          top: BorderSide(color: AppColors.outline, width: 1),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 64,
           child: Row(
             children: List.generate(_items.length, (index) {
               final item = _items[index];
@@ -63,29 +61,41 @@ class AppBottomNav extends StatelessWidget {
               return Expanded(
                 child: InkWell(
                   onTap: () => onTap(index),
-                  borderRadius: BorderRadius.circular(16),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          isSelected ? (item.activeIcon ?? item.icon) : item.icon,
-                          size: 22,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 140),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? color.withValues(alpha: 0.14)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                        child: Icon(
+                          isSelected
+                              ? (item.activeIcon ?? item.icon)
+                              : item.icon,
+                          size: 21,
                           color: color,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          item.label,
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                color: color,
-                                fontSize: 11,
-                                fontWeight:
-                                    isSelected ? FontWeight.w700 : FontWeight.w600,
-                              ),
-                        ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        item.label,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: color,
+                              fontSize: 11,
+                              fontWeight: isSelected
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                            ),
+                      ),
+                    ],
                   ),
                 ),
               );

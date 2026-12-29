@@ -3,12 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../core/providers/clinical_providers.dart';
 import '../../../core/utils/clinical_icons.dart';
-import '../../../core/widgets/offline_badge.dart';
 import '../../../core/widgets/search_bar_widget.dart';
 import '../domain/drug_model.dart';
 
-/// Ecrã 4 (Stitch): Guia Farmacológico (Fármacos & Mecanismos)
-/// com acento secundário Índigo (#6366F1 / #8083FF) e ficha de posologia offline.
+/// Ecrã 4: Guia Farmacológico (Fármacos & Mecanismos) com ficha de posologia modal.
 class PharmacologyScreen extends ConsumerStatefulWidget {
   const PharmacologyScreen({super.key});
 
@@ -39,10 +37,13 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
 
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: AppColors.surfaceContainerLow,
+      barrierColor: Colors.black.withValues(alpha: 0.65),
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
         return DraggableScrollableSheet(
@@ -51,79 +52,112 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
           maxChildSize: 0.92,
           expand: false,
           builder: (_, scrollController) {
-            return SingleChildScrollView(
-              controller: scrollController,
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 48,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: AppColors.outline,
-                        borderRadius: BorderRadius.circular(9999),
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 12, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 40,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: AppColors.outline,
+                            borderRadius: BorderRadius.circular(9999),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(drug.nome, style: textTheme.headlineLarge),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.secondaryContainer,
-                      borderRadius: BorderRadius.circular(9999),
-                    ),
-                    child: Text(
-                      drug.classe,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: AppColors.onSecondaryContainer,
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              drug.nome,
+                              style: textTheme.headlineLarge,
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () => Navigator.of(ctx).pop(),
+                            tooltip: 'Fechar',
+                            icon: const Icon(
+                              Icons.close_rounded,
+                              color: AppColors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.secondaryContainer,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                        child: Text(
+                          drug.classe,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: AppColors.onSecondaryContainer,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 20),
-                  _DosingSection(
-                    title: 'Mecanismo de Ação',
-                    accent: AppColors.secondary,
-                    body: drug.mecanismoAcao,
+                ),
+                const Divider(height: 1, color: AppColors.outline),
+                Expanded(
+                  child: ListView(
+                    controller: scrollController,
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      16,
+                      20,
+                      MediaQuery.of(ctx).padding.bottom + 24,
+                    ),
+                    children: [
+                      _DosingSection(
+                        title: 'Mecanismo de Ação',
+                        accent: AppColors.secondary,
+                        body: drug.mecanismoAcao,
+                      ),
+                      const SizedBox(height: 14),
+                      _DosingSection(
+                        title: 'Posologia de Referência',
+                        accent: AppColors.primary,
+                        body: drug.posologia,
+                      ),
+                      if (drug.indicacoes.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _BulletSection(
+                          title: 'Indicações Clínicas',
+                          items: drug.indicacoes,
+                          dotColor: AppColors.primary,
+                        ),
+                      ],
+                      if (drug.contraindicacoes.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _BulletSection(
+                          title: 'Contraindicações',
+                          items: drug.contraindicacoes,
+                          dotColor: AppColors.coralRed,
+                        ),
+                      ],
+                      if (drug.interacoes.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _BulletSection(
+                          title: 'Interações Relevantes',
+                          items: drug.interacoes,
+                          dotColor: AppColors.clinicalAmber,
+                        ),
+                      ],
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  _DosingSection(
-                    title: 'Posologia de Referência',
-                    accent: AppColors.primary,
-                    body: drug.posologia,
-                  ),
-                  if (drug.indicacoes.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    _BulletSection(
-                      title: 'Indicações Clínicas',
-                      items: drug.indicacoes,
-                      dotColor: AppColors.primary,
-                    ),
-                  ],
-                  if (drug.contraindicacoes.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    _BulletSection(
-                      title: 'Contraindicações',
-                      items: drug.contraindicacoes,
-                      dotColor: AppColors.coralRed,
-                    ),
-                  ],
-                  if (drug.interacoes.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    _BulletSection(
-                      title: 'Interações Relevantes',
-                      items: drug.interacoes,
-                      dotColor: AppColors.clinicalAmber,
-                    ),
-                  ],
-                ],
-              ),
+                ),
+              ],
             );
           },
         );
@@ -159,17 +193,7 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Farmacologia', style: textTheme.displayMedium),
-                        const OfflineBadge(
-                          label: 'Offline',
-                          variant: OfflineBadgeVariant.indigo,
-                          usePinIcon: true,
-                        ),
-                      ],
-                    ),
+                    Text('Farmacologia', style: textTheme.displayMedium),
                     const SizedBox(height: 12),
                     SearchBarWidget(
                       controller: _searchController,
@@ -205,8 +229,7 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
                               decoration: BoxDecoration(
                                 color: active
                                     ? AppColors.secondary
-                                    : AppColors.surfaceContainerLow
-                                        .withValues(alpha: 0.85),
+                                    : AppColors.surfaceContainerLow,
                                 borderRadius: BorderRadius.circular(9999),
                                 border: active
                                     ? null
@@ -230,7 +253,7 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 112),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               sliver: filteredDrugs.isEmpty
                   ? SliverToBoxAdapter(
                       child: Padding(
@@ -247,7 +270,7 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
                     )
                   : SliverList.separated(
                       itemCount: filteredDrugs.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
                       itemBuilder: (context, index) {
                         final drug = filteredDrugs[index];
                         return _DrugCard(
@@ -279,14 +302,14 @@ class _DrugCard extends StatelessWidget {
 
     return Material(
       color: AppColors.surfaceContainer,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: AppColors.outline),
           ),
           child: Column(
@@ -304,7 +327,7 @@ class _DrugCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
-                            vertical: 4,
+                            vertical: 3,
                           ),
                           decoration: BoxDecoration(
                             color: AppColors.secondaryContainer,
@@ -347,8 +370,8 @@ class _DrugCard extends StatelessWidget {
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
+                    horizontal: 10,
+                    vertical: 5,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.warningContainer,

@@ -4,15 +4,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../core/providers/clinical_providers.dart';
 import '../../../core/utils/clinical_icons.dart';
-import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/offline_badge.dart';
 import '../../../core/widgets/search_bar_widget.dart';
 import '../domain/organ_model.dart';
 import 'widgets/body_viewer_3d.dart';
 import 'widgets/organ_bottom_sheet.dart';
 import 'widgets/system_filter_chips.dart';
 
-/// Ecrã 1 (Stitch): Atlas 3D — Explorador de Anatomia Humana Offline.
+/// Ecrã 1: Atlas 3D — Explorador de Anatomia Humana.
 class AtlasScreen extends ConsumerStatefulWidget {
   const AtlasScreen({super.key});
 
@@ -46,6 +44,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
   @override
   Widget build(BuildContext context) {
     final allOrgans = ref.watch(organsProvider);
+    final allDiseases = ref.watch(diseasesProvider);
     final selectedSystem = ref.watch(selectedSystemFilterProvider);
     final selectedOrganId = ref.watch(selectedOrganIdProvider);
     final showAllLabels = ref.watch(showAllLabelsProvider);
@@ -62,6 +61,14 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
     );
     final isOrganFavorite =
         studyState.favoriteOrganIds.contains(selectedOrgan.id);
+
+    final realDiseaseCount = allDiseases
+        .where(
+          (d) =>
+              selectedOrgan.doencasIds.contains(d.id) ||
+              d.orgaosRelacionados.contains(selectedOrgan.id),
+        )
+        .length;
 
     return Scaffold(
       backgroundColor: AppColors.surface,
@@ -86,7 +93,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
             },
           ),
 
-          // 2. Top Floating Bar & System Filter Chips
+          // 2. Top Floating Search & System Filter Chips (sem badge Offline)
           SafeArea(
             bottom: false,
             child: Padding(
@@ -94,18 +101,10 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: SearchBarWidget(
-                          hintText: 'Pesquisar doença, órgão ou fármaco...',
-                          readOnly: true,
-                          onTap: () => context.push('/search'),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const OfflineBadge(label: '100% Offline'),
-                    ],
+                  SearchBarWidget(
+                    hintText: 'Pesquisar doença, órgão ou fármaco...',
+                    readOnly: true,
+                    onTap: () => context.push('/search'),
                   ),
                   const SizedBox(height: 12),
                   SystemFilterChips(
@@ -133,7 +132,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
           Positioned(
             right: 16,
             top: 0,
-            bottom: 120,
+            bottom: 84,
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -151,7 +150,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                   const SizedBox(height: 8),
                   _FloatingControlButton(
                     icon: Icons.layers_rounded,
-                    tooltip: 'Camadas',
+                    tooltip: 'Rótulos anatómicos',
                     isActive: showAllLabels,
                     onTap: () => ref
                         .read(showAllLabelsProvider.notifier)
@@ -160,7 +159,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                   const SizedBox(height: 8),
                   _FloatingControlButton(
                     icon: Icons.threed_rotation_rounded,
-                    tooltip: 'Resetar 3D',
+                    tooltip: 'Resetar câmara 3D',
                     onTap: _reset3DView,
                   ),
                   const SizedBox(height: 8),
@@ -168,7 +167,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                     icon: isOrganFavorite
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
-                    tooltip: 'Favoritos',
+                    tooltip: 'Guardar órgão',
                     isActive: isOrganFavorite,
                     onTap: () => ref
                         .read(studyStateProvider.notifier)
@@ -179,11 +178,11 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
             ),
           ),
 
-          // 4. Bottom Sheet Peek (acima da Bottom Navigation Bar do Shell)
+          // 4. Organ Preview Sheet Peek (encaixado acima da barra de navegação fixa)
           Positioned(
             left: 16,
             right: 16,
-            bottom: 92,
+            bottom: 14,
             child: GestureDetector(
               onVerticalDragEnd: (details) {
                 if ((details.primaryVelocity ?? 0) < -150) {
@@ -192,6 +191,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
               },
               child: _OrganPeekCard(
                 organ: selectedOrgan,
+                diseaseCount: realDiseaseCount,
                 onOpenSheet: () => OrganBottomSheet.show(context, selectedOrgan),
               ),
             ),
@@ -220,22 +220,20 @@ class _FloatingControlButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: Colors.transparent,
+        color: isActive
+            ? AppColors.primaryContainer
+            : AppColors.surfaceContainerLow.withValues(alpha: 0.92),
+        shape: CircleBorder(
+          side: BorderSide(
+            color: isActive ? AppColors.primary : AppColors.outline,
+          ),
+        ),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(9999),
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: isActive
-                  ? AppColors.primaryContainer.withValues(alpha: 0.92)
-                  : AppColors.surfaceContainerLow.withValues(alpha: 0.85),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: isActive ? AppColors.primary : AppColors.outline,
-              ),
-            ),
+          customBorder: const CircleBorder(),
+          child: SizedBox(
+            width: 44,
+            height: 44,
             child: Icon(
               icon,
               size: 20,
@@ -253,93 +251,100 @@ class _FloatingControlButton extends StatelessWidget {
 class _OrganPeekCard extends StatelessWidget {
   const _OrganPeekCard({
     required this.organ,
+    required this.diseaseCount,
     required this.onOpenSheet,
   });
 
   final OrganModel organ;
+  final int diseaseCount;
   final VoidCallback onOpenSheet;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final mapsLabel =
+        diseaseCount == 1 ? '1 mapa clínico' : '$diseaseCount mapas clínicos';
 
-    return GlassCard(
-      onTap: onOpenSheet,
-      backgroundColor: AppColors.surfaceContainerLow.withValues(alpha: 0.94),
-      borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(28),
-        bottom: Radius.circular(24),
-      ),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: AppColors.outline,
-              borderRadius: BorderRadius.circular(9999),
-            ),
+    return Material(
+      color: AppColors.surfaceContainerLow.withValues(alpha: 0.96),
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: onOpenSheet,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.outline),
           ),
-          const SizedBox(height: 12),
-          Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 42,
-                height: 42,
-                decoration: const BoxDecoration(
-                  color: AppColors.primaryContainer,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  clinicalIconFromName(organ.icone),
-                  color: AppColors.onPrimaryContainer,
-                  size: 20,
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.outline,
+                  borderRadius: BorderRadius.circular(9999),
                 ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      organ.nome,
-                      style: textTheme.titleMedium,
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryContainer,
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${organ.totalDoencas} mapas clínicos · ${organ.sistemaLabel}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodySmall,
+                    child: Icon(
+                      clinicalIconFromName(organ.icone),
+                      color: AppColors.onPrimaryContainer,
+                      size: 20,
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              FilledButton(
-                onPressed: onOpenSheet,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: AppColors.onPrimary,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
                   ),
-                  shape: const StadiumBorder(),
-                  minimumSize: const Size(0, 40),
-                ),
-                child: Text(
-                  'Ver Mapas',
-                  style: textTheme.labelMedium?.copyWith(
-                    color: AppColors.onPrimary,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(organ.nome, style: textTheme.titleMedium),
+                        const SizedBox(height: 2),
+                        Text(
+                          '$mapsLabel · ${organ.sistemaLabel}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: onOpenSheet,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: AppColors.onPrimary,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      shape: const StadiumBorder(),
+                      minimumSize: const Size(0, 38),
+                    ),
+                    child: Text(
+                      'Ver Mapas',
+                      style: textTheme.labelMedium?.copyWith(
+                        color: AppColors.onPrimary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }

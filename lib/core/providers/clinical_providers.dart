@@ -22,9 +22,107 @@ final drugsProvider = Provider<List<DrugModel>>(
   (ref) => ref.watch(localDbServiceProvider).drugs,
 );
 
-final flashcardsProvider = Provider<List<FlashcardModel>>(
-  (ref) => ref.watch(localDbServiceProvider).flashcards,
-);
+/// Gera dinamicamente flashcards clínicos para TODAS as doenças e TODOS os fármacos,
+/// combinados com os cartões de destaque curados em `flashcards.json`.
+final flashcardsProvider = Provider<List<FlashcardModel>>((ref) {
+  final db = ref.watch(localDbServiceProvider);
+  final cards = <FlashcardModel>[...db.flashcards];
+  final seenIds = cards.map((c) => c.id).toSet();
+
+  for (final disease in db.diseases) {
+    // 1. Diagnóstico
+    if (disease.diagnostico.isNotEmpty) {
+      final id = 'dyn-diag-${disease.id}';
+      if (seenIds.add(id)) {
+        final summary = disease.diagnostico
+            .map((d) => '• ${d.titulo}: ${d.descricao}')
+            .join('\n');
+        cards.add(
+          FlashcardModel(
+            id: id,
+            categoria: '${disease.nome} · Diagnóstico',
+            contexto: 'doenca',
+            doencaId: disease.id,
+            pergunta: 'Como se confirma o diagnóstico de ${disease.nomeCompleto}?',
+            resposta: summary,
+          ),
+        );
+      }
+    }
+
+    // 2. Sinais de alarme (Red Flags)
+    if (disease.sinaisAlarme.isNotEmpty) {
+      final id = 'dyn-alarm-${disease.id}';
+      if (seenIds.add(id)) {
+        cards.add(
+          FlashcardModel(
+            id: id,
+            categoria: '${disease.nome} · Alarme',
+            contexto: 'alarme',
+            doencaId: disease.id,
+            pergunta:
+                'Quais são os principais sinais de alarme (red flags) em ${disease.nome}?',
+            resposta: disease.sinaisAlarme.join(' · '),
+          ),
+        );
+      }
+    }
+
+    // 3. Tratamento de 1ª linha
+    if (disease.tratamento.isNotEmpty) {
+      final id = 'dyn-tx-${disease.id}';
+      if (seenIds.add(id)) {
+        final tx = disease.tratamento.first;
+        cards.add(
+          FlashcardModel(
+            id: id,
+            categoria: '${disease.nome} · Terapêutica',
+            contexto: 'doenca',
+            doencaId: disease.id,
+            farmacoId: tx.farmacoId,
+            pergunta:
+                'Qual é a abordagem terapêutica de referência para ${disease.nome}?',
+            resposta: '${tx.farmaco} (${tx.classe}) — ${tx.nota}',
+          ),
+        );
+      }
+    }
+  }
+
+  for (final drug in db.drugs) {
+    final mechId = 'dyn-drug-mech-${drug.id}';
+    if (seenIds.add(mechId)) {
+      cards.add(
+        FlashcardModel(
+          id: mechId,
+          categoria: '${drug.nome} · Farmacologia',
+          contexto: 'farmaco',
+          farmacoId: drug.id,
+          pergunta: 'Qual é o mecanismo de ação de ${drug.nome} (${drug.classe})?',
+          resposta: drug.mecanismoAcao,
+        ),
+      );
+    }
+
+    if (drug.contraindicacoes.isNotEmpty) {
+      final ciId = 'dyn-drug-ci-${drug.id}';
+      if (seenIds.add(ciId)) {
+        cards.add(
+          FlashcardModel(
+            id: ciId,
+            categoria: '${drug.nome} · Segurança',
+            contexto: 'farmaco',
+            farmacoId: drug.id,
+            pergunta: 'Quais são as principais contraindicações de ${drug.nome}?',
+            resposta: drug.contraindicacoes.join(' · '),
+          ),
+        );
+      }
+    }
+  }
+
+  return cards;
+});
 
 /// Órgão atualmente selecionado no Atlas 3D (padrão: Coração).
 final selectedOrganIdProvider = StateProvider<String>((ref) => 'coracao');
@@ -38,29 +136,40 @@ final showAllLabelsProvider = StateProvider<bool>((ref) => false);
 /// Alterna entre motor 3D interativo (.glb via model_viewer_plus) e Vista HD 2.5D.
 final interactive3DModeProvider = StateProvider<bool>((ref) => true);
 
+/// Filtro contextual opcional para abrir a aba Revisão focada numa doença específica.
+final revisionDiseaseFilterProvider = StateProvider<String?>((ref) => null);
+
 class StudyState {
   const StudyState({
     required this.studiedDiseaseIds,
     required this.favoriteDiseaseIds,
     required this.favoriteOrganIds,
+    required this.masteredFlashcardIds,
+    required this.recentDiseaseIds,
     required this.recentSearches,
   });
 
   final Set<String> studiedDiseaseIds;
   final Set<String> favoriteDiseaseIds;
   final Set<String> favoriteOrganIds;
+  final Set<String> masteredFlashcardIds;
+  final List<String> recentDiseaseIds;
   final List<String> recentSearches;
 
   StudyState copyWith({
     Set<String>? studiedDiseaseIds,
     Set<String>? favoriteDiseaseIds,
     Set<String>? favoriteOrganIds,
+    Set<String>? masteredFlashcardIds,
+    List<String>? recentDiseaseIds,
     List<String>? recentSearches,
   }) {
     return StudyState(
       studiedDiseaseIds: studiedDiseaseIds ?? this.studiedDiseaseIds,
       favoriteDiseaseIds: favoriteDiseaseIds ?? this.favoriteDiseaseIds,
       favoriteOrganIds: favoriteOrganIds ?? this.favoriteOrganIds,
+      masteredFlashcardIds: masteredFlashcardIds ?? this.masteredFlashcardIds,
+      recentDiseaseIds: recentDiseaseIds ?? this.recentDiseaseIds,
       recentSearches: recentSearches ?? this.recentSearches,
     );
   }
@@ -73,11 +182,22 @@ class StudyStateNotifier extends StateNotifier<StudyState> {
             studiedDiseaseIds: _db.loadStudiedDiseases(),
             favoriteDiseaseIds: _db.loadFavoriteDiseases(),
             favoriteOrganIds: _db.loadFavoriteOrgans(),
+            masteredFlashcardIds: _db.loadMasteredFlashcards(),
+            recentDiseaseIds: _db.loadRecentDiseases(),
             recentSearches: _db.loadRecentSearches(),
           ),
         );
 
   final LocalDbService _db;
+
+  Future<void> recordDiseaseOpened(String diseaseId) async {
+    final next = [
+      diseaseId,
+      ...state.recentDiseaseIds.where((id) => id != diseaseId),
+    ].take(10).toList();
+    state = state.copyWith(recentDiseaseIds: next);
+    await _db.saveRecentDiseases(next);
+  }
 
   Future<void> toggleStudied(String diseaseId) async {
     final next = Set<String>.from(state.studiedDiseaseIds);
@@ -104,6 +224,15 @@ class StudyStateNotifier extends StateNotifier<StudyState> {
     }
     state = state.copyWith(favoriteOrganIds: next);
     await _db.saveFavoriteOrgans(next);
+  }
+
+  Future<void> toggleMasteredFlashcard(String flashcardId) async {
+    final next = Set<String>.from(state.masteredFlashcardIds);
+    if (!next.remove(flashcardId)) {
+      next.add(flashcardId);
+    }
+    state = state.copyWith(masteredFlashcardIds: next);
+    await _db.saveMasteredFlashcards(next);
   }
 
   Future<void> addRecentSearch(String term) async {

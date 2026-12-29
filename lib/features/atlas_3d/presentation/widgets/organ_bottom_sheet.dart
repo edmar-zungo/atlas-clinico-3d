@@ -7,8 +7,9 @@ import '../../../../core/utils/clinical_icons.dart';
 import '../../../mind_maps/domain/disease_model.dart';
 import '../../domain/organ_model.dart';
 
-/// Ecrã 2 (Stitch): Bottom Sheet expandido de pré-visualização do órgão selecionado
-/// com estatísticas rápidas e lista de Mapas Clínicos Principais.
+/// Ecrã 2: Bottom Sheet modal do órgão selecionado.
+/// Aberto com `useRootNavigator: true` para ficar sempre acima da barra de navegação
+/// e com `DraggableScrollableSheet` para leitura completa sem cortes.
 class OrganBottomSheet extends ConsumerWidget {
   const OrganBottomSheet({
     super.key,
@@ -20,9 +21,11 @@ class OrganBottomSheet extends ConsumerWidget {
   static Future<void> show(BuildContext context, OrganModel organ) {
     return showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
-      barrierColor: AppColors.surface.withValues(alpha: 0.72),
+      barrierColor: Colors.black.withValues(alpha: 0.65),
       builder: (_) => OrganBottomSheet(organ: organ),
     );
   }
@@ -41,173 +44,199 @@ class OrganBottomSheet extends ConsumerWidget {
         )
         .toList();
 
+    final relatedDrugIds = <String>{};
+    for (final d in relatedDiseases) {
+      for (final tx in d.tratamento) {
+        if (tx.farmacoId != null) {
+          relatedDrugIds.add(tx.farmacoId!);
+        }
+      }
+    }
+
     final textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceContainerLow,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border(
-          top: BorderSide(color: AppColors.outline, width: 1),
-          left: BorderSide(color: AppColors.outline, width: 1),
-          right: BorderSide(color: AppColors.outline, width: 1),
-        ),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        20,
-        12,
-        20,
-        MediaQuery.of(context).padding.bottom + 24,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Drag Handle
-            Center(
-              child: Container(
-                width: 48,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: AppColors.outline,
-                  borderRadius: BorderRadius.circular(9999),
+    return DraggableScrollableSheet(
+      initialChildSize: 0.68,
+      minChildSize: 0.45,
+      maxChildSize: 0.92,
+      expand: false,
+      builder: (ctx, scrollController) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: AppColors.surfaceContainerLow,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            border: Border(
+              top: BorderSide(color: AppColors.outline, width: 1),
+              left: BorderSide(color: AppColors.outline, width: 1),
+              right: BorderSide(color: AppColors.outline, width: 1),
+            ),
+          ),
+          child: Column(
+            children: [
+              // Drag Handle + Top Bar
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 10, 12, 0),
+                child: Column(
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: AppColors.outline,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryContainer,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            clinicalIconFromName(organ.icone),
+                            color: AppColors.onPrimaryContainer,
+                            size: 22,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(organ.nome, style: textTheme.headlineLarge),
+                              const SizedBox(height: 2),
+                              Text(
+                                organ.sistemaLabel,
+                                style: textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => ref
+                              .read(studyStateProvider.notifier)
+                              .toggleFavoriteOrgan(organ.id),
+                          tooltip: isFavorite
+                              ? 'Remover dos favoritos'
+                              : 'Guardar nos favoritos',
+                          icon: Icon(
+                            isFavorite
+                                ? Icons.bookmark_rounded
+                                : Icons.bookmark_border_rounded,
+                            color: isFavorite
+                                ? AppColors.primary
+                                : AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          tooltip: 'Fechar',
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
+              const SizedBox(height: 12),
+              const Divider(height: 1, color: AppColors.outline),
 
-            // Organ Header
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryContainer,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.35),
-                    ),
+              // Scrollable Body
+              Expanded(
+                child: ListView(
+                  controller: scrollController,
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    16,
+                    20,
+                    MediaQuery.of(context).padding.bottom + 24,
                   ),
-                  child: Icon(
-                    clinicalIconFromName(organ.icone),
-                    color: AppColors.onPrimaryContainer,
-                    size: 24,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                  children: [
+                    if (organ.resumo.isNotEmpty) ...[
                       Text(
-                        organ.nome,
-                        style: textTheme.displayMedium,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        organ.sistemaLabel,
+                        organ.resumo,
                         style: textTheme.bodyMedium?.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
                       ),
+                      const SizedBox(height: 16),
                     ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () => ref
-                      .read(studyStateProvider.notifier)
-                      .toggleFavoriteOrgan(organ.id),
-                  borderRadius: BorderRadius.circular(9999),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerLow,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.outline),
+
+                    // Real Dynamic Stats Row (sem badge Offline nem números mockados)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _StatPill(
+                            icon: Icons.account_tree_rounded,
+                            iconColor: AppColors.primary,
+                            label: relatedDiseases.length == 1
+                                ? '1 Doença'
+                                : '${relatedDiseases.length} Doenças',
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _StatPill(
+                            icon: Icons.medication_rounded,
+                            iconColor: AppColors.secondary,
+                            label: relatedDrugIds.length == 1
+                                ? '1 Fármaco'
+                                : '${relatedDrugIds.length} Fármacos',
+                          ),
+                        ),
+                      ],
                     ),
-                    child: Icon(
-                      isFavorite
-                          ? Icons.bookmark_rounded
-                          : Icons.bookmark_border_rounded,
-                      color: isFavorite
-                          ? AppColors.primary
-                          : AppColors.onSurfaceVariant,
-                      size: 20,
+                    const SizedBox(height: 20),
+
+                    // Disease List Section
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Mapas Clínicos',
+                          style: textTheme.titleMedium,
+                        ),
+                        Text(
+                          'Tocar para abrir',
+                          style: textTheme.labelSmall?.copyWith(
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
+                    const SizedBox(height: 12),
 
-            // Quick Stats Row (3 compact glass pills)
-            Row(
-              children: [
-                Expanded(
-                  child: _StatPill(
-                    icon: Icons.account_tree_rounded,
-                    iconColor: AppColors.primary,
-                    label: '${organ.totalDoencas} Doenças',
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _StatPill(
-                    icon: Icons.medication_rounded,
-                    iconColor: AppColors.secondary,
-                    label: '${organ.totalFarmacos} Fármacos',
-                  ),
-                ),
-                const SizedBox(width: 8),
-                const Expanded(
-                  child: _StatPill(
-                    icon: Icons.offline_pin_rounded,
-                    iconColor: AppColors.onPrimaryContainer,
-                    label: 'Offline',
-                    highlighted: true,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-
-            // Disease List Section
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Mapas Clínicos Principais',
-                  style: textTheme.titleMedium,
-                ),
-                Text(
-                  'Tocar para abrir',
-                  style: textTheme.labelSmall?.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            ...relatedDiseases.map(
-              (disease) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _DiseasePreviewCard(
-                  disease: disease,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    context.push('/mind-map/${disease.id}');
-                  },
+                    ...relatedDiseases.map(
+                      (disease) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: _DiseasePreviewCard(
+                          disease: disease,
+                          isStudied: studyState.studiedDiseaseIds
+                              .contains(disease.id),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            context.push('/mind-map/${disease.id}');
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -217,44 +246,33 @@ class _StatPill extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     required this.label,
-    this.highlighted = false,
   });
 
   final IconData icon;
   final Color iconColor;
   final String label;
-  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: highlighted
-            ? AppColors.primaryContainer.withValues(alpha: 0.65)
-            : AppColors.surfaceContainer.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(9999),
-        border: Border.all(
-          color: highlighted
-              ? AppColors.primary.withValues(alpha: 0.35)
-              : AppColors.outline,
-        ),
+        color: AppColors.surfaceContainer,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.outline),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 15, color: iconColor),
-          const SizedBox(width: 4),
+          Icon(icon, size: 16, color: iconColor),
+          const SizedBox(width: 6),
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: highlighted
-                        ? AppColors.onPrimaryContainer
-                        : AppColors.onSurface,
-                    fontSize: 11.5,
+                    color: AppColors.onSurface,
                   ),
             ),
           ),
@@ -267,32 +285,29 @@ class _StatPill extends StatelessWidget {
 class _DiseasePreviewCard extends StatelessWidget {
   const _DiseasePreviewCard({
     required this.disease,
+    required this.isStudied,
     required this.onTap,
   });
 
   final DiseaseModel disease;
+  final bool isStudied;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final isUrgent = disease.urgencia;
-    final dotColor = isUrgent
-        ? AppColors.coralRed
-        : (disease.severidade == 'leve'
-            ? AppColors.clinicalTeal
-            : AppColors.clinicalAmber);
 
     return Material(
       color: AppColors.surfaceContainer,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: AppColors.outline),
           ),
           child: Row(
@@ -304,7 +319,7 @@ class _DiseasePreviewCard extends StatelessWidget {
                   color: isUrgent
                       ? AppColors.errorContainer
                       : AppColors.primaryContainer,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   clinicalIconFromName(disease.icone),
@@ -319,32 +334,24 @@ class _DiseasePreviewCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8,
-                      runSpacing: 4,
+                    Row(
                       children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: dotColor,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                disease.nome,
-                                style: textTheme.titleMedium,
-                              ),
-                            ),
-                          ],
+                        Expanded(
+                          child: Text(
+                            disease.nome,
+                            style: textTheme.titleMedium,
+                          ),
                         ),
-                        if (isUrgent)
+                        if (isStudied) ...[
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            size: 16,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                        if (isUrgent) ...[
+                          const SizedBox(width: 6),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
@@ -362,6 +369,7 @@ class _DiseasePreviewCard extends StatelessWidget {
                               ),
                             ),
                           ),
+                        ],
                       ],
                     ),
                     const SizedBox(height: 4),

@@ -4,11 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../core/providers/clinical_providers.dart';
 import '../../../core/utils/clinical_icons.dart';
-import '../../../core/widgets/offline_badge.dart';
 import '../../../core/widgets/search_bar_widget.dart';
 
-/// Catálogo de Mapas Mentais Clínicos acessível a partir do separador "Mapas"
-/// da barra de navegação inferior.
+/// Catálogo de Mapas Mentais Clínicos (separador "Mapas").
 class MindMapsListScreen extends ConsumerStatefulWidget {
   const MindMapsListScreen({super.key});
 
@@ -50,13 +48,7 @@ class _MindMapsListScreenState extends ConsumerState<MindMapsListScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Mapas Clínicos', style: textTheme.displayMedium),
-                        const OfflineBadge(label: 'Offline', usePinIcon: true),
-                      ],
-                    ),
+                    Text('Mapas Clínicos', style: textTheme.displayMedium),
                     const SizedBox(height: 12),
                     SearchBarWidget(
                       hintText: 'Pesquisar mapa mental ou sintoma...',
@@ -108,10 +100,10 @@ class _MindMapsListScreenState extends ConsumerState<MindMapsListScreen> {
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 112),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               sliver: SliverList.separated(
                 itemCount: filtered.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
                 itemBuilder: (context, index) {
                   final disease = filtered[index];
                   final isStudied =
@@ -119,33 +111,33 @@ class _MindMapsListScreenState extends ConsumerState<MindMapsListScreen> {
 
                   return Material(
                     color: AppColors.surfaceContainer,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(14),
                     child: InkWell(
                       onTap: () => context.push('/mind-map/${disease.id}'),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(14),
                       child: Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: AppColors.outline),
                         ),
                         child: Row(
                           children: [
                             Container(
-                              width: 44,
-                              height: 44,
+                              width: 42,
+                              height: 42,
                               decoration: BoxDecoration(
                                 color: disease.urgencia
                                     ? AppColors.errorContainer
                                     : AppColors.primaryContainer,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: Icon(
                                 clinicalIconFromName(disease.icone),
                                 color: disease.urgencia
                                     ? AppColors.onErrorContainer
                                     : AppColors.onPrimaryContainer,
-                                size: 22,
+                                size: 20,
                               ),
                             ),
                             const SizedBox(width: 12),

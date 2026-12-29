@@ -3,8 +3,8 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/clinical_icons.dart';
 import '../../domain/disease_model.dart';
 
-/// Fluxograma/Mapa Mental vertical interativo com nó principal, linha conectora
-/// luminosa e cartões de ramos codificados por cor clínica (Teal, Amber, Coral, Indigo).
+/// Fluxograma/Mapa Mental vertical sóbrio e legível com nó principal,
+/// conector estrutural e cartões semânticos (sem sombras neon).
 class InteractiveNodeTree extends StatelessWidget {
   const InteractiveNodeTree({
     super.key,
@@ -25,29 +25,22 @@ class InteractiveNodeTree extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.surfaceContainer,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: AppColors.primary, width: 1.2),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.14),
-                blurRadius: 16,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: Row(
             children: [
               Container(
-                width: 38,
-                height: 38,
-                decoration: const BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.primaryContainer,
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.hub_rounded,
-                  color: AppColors.onPrimary,
-                  size: 20,
+                  color: AppColors.onPrimaryContainer,
+                  size: 18,
                 ),
               ),
               const SizedBox(width: 12),
@@ -79,19 +72,11 @@ class InteractiveNodeTree extends StatelessWidget {
           ),
         ),
 
-        // Glowing vertical connector
+        // Vertical connector
         Container(
           width: 2,
-          height: 24,
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.65),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.45),
-                blurRadius: 8,
-              ),
-            ],
-          ),
+          height: 20,
+          color: AppColors.outline,
         ),
 
         // Branches
@@ -123,24 +108,17 @@ class _BranchRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Timeline Dot & Connector
           SizedBox(
             width: 20,
             child: Column(
               children: [
                 const SizedBox(height: 18),
                 Container(
-                  width: 12,
-                  height: 12,
+                  width: 10,
+                  height: 10,
                   decoration: BoxDecoration(
                     color: style.dotColor,
                     shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: style.dotColor.withValues(alpha: 0.45),
-                        blurRadius: 6,
-                      ),
-                    ],
                   ),
                 ),
                 if (!isLast)
@@ -154,14 +132,13 @@ class _BranchRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          // Branch Card
           Expanded(
             child: Container(
               margin: EdgeInsets.only(bottom: isLast ? 0 : 12),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: style.cardBg,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: style.borderColor),
               ),
               child: Column(
@@ -210,14 +187,14 @@ class _BranchRow extends StatelessWidget {
       'coral' => _BranchStyle(
           dotColor: AppColors.coralRed,
           titleColor: AppColors.onErrorContainer,
-          cardBg: AppColors.errorContainer.withValues(alpha: 0.38),
-          borderColor: AppColors.coralRed.withValues(alpha: 0.5),
+          cardBg: AppColors.errorContainer.withValues(alpha: 0.45),
+          borderColor: AppColors.coralRed.withValues(alpha: 0.45),
         ),
       'indigo' => _BranchStyle(
           dotColor: AppColors.pharmaIndigo,
           titleColor: AppColors.onSecondaryContainer,
-          cardBg: AppColors.secondaryContainer.withValues(alpha: 0.35),
-          borderColor: AppColors.pharmaIndigo.withValues(alpha: 0.5),
+          cardBg: AppColors.secondaryContainer.withValues(alpha: 0.45),
+          borderColor: AppColors.pharmaIndigo.withValues(alpha: 0.45),
         ),
       _ => const _BranchStyle(
           dotColor: AppColors.clinicalTeal,
