@@ -151,19 +151,44 @@ class _BodyViewer3DState extends State<BodyViewer3D>
       return Stack(
         fit: StackFit.expand,
         children: [
-          ModelViewer(
-            key: ValueKey(
-              'glb_${modelSrc}_${widget.resetVersion}_${widget.selectedOrganId}_${widget.showLabels}',
+          // Indicador subtil enquanto o WebView 3D inicializa (evita ecrã vazio)
+          const ColoredBox(
+            color: AppColors.surface,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.2,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  Text(
+                    'A carregar modelo 3D...',
+                    style: TextStyle(
+                      color: AppColors.onSurfaceVariant,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
             ),
+          ),
+          // Chave estável apenas por modelo/reset para NUNCA recriar o WebView ao tocar num órgão
+          ModelViewer(
+            key: ValueKey('glb_${modelSrc}_${widget.resetVersion}'),
             src: modelSrc,
             alt: 'Modelo anatómico humano 3D Z-Anatomy (CC BY-SA 4.0)',
             backgroundColor: AppColors.surface,
             cameraControls: true,
-            autoRotate: true,
-            autoRotateDelay: 1200,
+            autoRotate: false,
             disableZoom: false,
-            shadowIntensity: 0.7,
-            exposure: 1.15,
+            shadowIntensity: 0.4,
+            exposure: 1.1,
             cameraOrbit: isFullBody ? '0deg 82deg 135%' : '0deg 82deg 115%',
             cameraTarget: isFullBody ? '0m 0.88m 0m' : 'auto auto auto',
             fieldOfView: isFullBody ? '42deg' : '38deg',
