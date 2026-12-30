@@ -6,7 +6,6 @@ workflows:
     environment:
       flutter: stable
       java: 21
-      node: 20
     cache:
       cache_paths:
         - $HOME/.pub-cache
@@ -19,19 +18,7 @@ workflows:
           include: true
           source: true
     scripts:
-      - name: Simplify & optimize Z-Anatomy GLBs for smooth 60fps mobile WebView
-        script: |
-          npm install -g @gltf-transform/cli@4
-          for f in assets/models/*.glb; do
-            echo "Optimizing $f for mobile GPU..."
-            gltf-transform simplify "$f" "$f" --ratio 0.12 --error 0.01 || gltf-transform copy "$f" "$f"
-          done
-          python3 scripts/make_skin_translucent.py
-          gltf-transform merge assets/models/skin.glb assets/models/body_base.glb assets/models/body_base_full.glb
-          mv assets/models/body_base_full.glb assets/models/body_base.glb
-          rm -f assets/models/skin.glb
-          ls -lh assets/models/
-      - name: Generate Android project, dark splash & low-RAM Gradle config
+      - name: Generate Android project, INTERNET/cleartext 3D permissions, minSdk 24 & low-RAM Gradle
         script: |
           if [ ! -d "android" ]; then
             flutter create . --platforms=android --org com.atlasclinico --project-name atlas_clinico_3d
