@@ -175,5 +175,228 @@
       "Betabloqueadores não seletivos (antagonismo farmacológico)",
       "Diuréticos podem potenciar hipocaliemia"
     ]
+  },
+  {
+    "id": "metformina",
+    "nome": "Metformina",
+    "classe": "Antidiabético · Biguanida",
+    "categoria": "endocrino",
+    "mecanismoAcao": "Ativa a AMPK hepática, reduzindo a gluconeogénese e melhorando a sensibilidade periférica à insulina sem causar hipoglicemia isolada.",
+    "alerta": "Atenção: Suspender se TFG < 30 mL/min",
+    "alertaIcone": "warning",
+    "posologia": "Início 500 mg VO às refeições; titular gradualmente até 2000 mg/dia em 2 tomas.",
+    "indicacoes": [
+      "Diabetes Mellitus Tipo 2 (1ª linha)",
+      "Resistência à insulina na SOP"
+    ],
+    "contraindicacoes": [
+      "Insuficiência renal grave (TFG < 30 mL/min)",
+      "Acidose metabólica ou cetoacidose diabética",
+      "Hipoxia tecidual aguda ou sépsis grave"
+    ],
+    "interacoes": [
+      "Contraste iodado IV (risco de acidose láctica se lesão renal)",
+      "Álcool em excesso"
+    ]
+  },
+  {
+    "id": "insulina-regular",
+    "nome": "Insulina Regular IV/SC",
+    "classe": "Hormona · Antidiabético",
+    "categoria": "endocrino",
+    "mecanismoAcao": "Liga-se ao recetor tirosina-quinase da insulina, promovendo captação celular de glicose (GLUT-4), síntese de glicogénio e inibição da cetogénese.",
+    "alerta": "Atenção: Vigiar glicemia e potássio (K⁺)",
+    "alertaIcone": "emergency",
+    "posologia": "Cetoacidose diabética: perfusão IV contínua 0,1 U/kg/h após reposição volémica e confirmação de K⁺ ≥ 3,3 mEq/L.",
+    "indicacoes": [
+      "Cetoacidose diabética e estado hiperosmolar",
+      "Diabetes Mellitus Tipo 1 e Tipo 2 descompensada"
+    ],
+    "contraindicacoes": [
+      "Hipoglicemia",
+      "Hipocaliemia grave não corrigida (K⁺ < 3,3 mEq/L)"
+    ],
+    "interacoes": [
+      "Betabloqueadores podem mascarar sintomas de hipoglicemia",
+      "Corticoides aumentam necessidade de insulina"
+    ]
+  },
+  {
+    "id": "levotiroxina",
+    "nome": "Levotiroxina (T4)",
+    "classe": "Hormona Tiroideia",
+    "categoria": "endocrino",
+    "mecanismoAcao": "Análogo sintético da tiroxina (T4) convertido perifericamente em triiodotironina (T3), regulando o metabolismo basal e transcrição genética.",
+    "alerta": "Atenção: Tomar em jejum (30–60 min antes)",
+    "alertaIcone": "restaurant",
+    "posologia": "Adultos jovens: 1,6 mcg/kg/dia VO em jejum; idosos/cardiopatas: iniciar baixo (12,5–25 mcg/dia).",
+    "indicacoes": [
+      "Hipotiroidismo primário ou central",
+      "Terapêutica supressiva pós-tiroidectomia"
+    ],
+    "contraindicacoes": [
+      "Insuficiência suprarrenal não tratada",
+      "Enfarte agudo do miocárdio recente ou tirotoxicose"
+    ],
+    "interacoes": [
+      "Ferro, cálcio e antiácidos reduzem absorção (separar 4h)",
+      "Varfarina (potencia efeito anticoagulante)"
+    ]
+  },
+  {
+    "id": "furosemida",
+    "nome": "Furosemida",
+    "classe": "Diurético de Ansa",
+    "categoria": "anti-hipertensores",
+    "mecanismoAcao": "Inibe o cotransportador Na⁺/K⁺/2Cl⁻ no ramo ascendente espesso da ansa de Henle, gerando diurese potente e venodilatação rápida.",
+    "alerta": "Atenção: Risco de hipocaliemia e desidratação",
+    "alertaIcone": "monitor_heart",
+    "posologia": "Edema / IC: 20–40 mg VO ou IV; ajustar conforme débito urinário e função renal.",
+    "indicacoes": [
+      "Edema agudo do pulmão e insuficiência cardíaca descompensada",
+      "Sobrecarga volémica na doença renal ou cirrose"
+    ],
+    "contraindicacoes": [
+      "Anúria sem resposta ou hipovolemia grave",
+      "Hipocaliemia/hiponatremia severas"
+    ],
+    "interacoes": [
+      "Aminoglicosídeos (ototoxicidade aditiva)",
+      "AINEs reduzem resposta diurética"
+    ]
+  },
+  {
+    "id": "ceftriaxona",
+    "nome": "Ceftriaxona IV",
+    "classe": "Antibiótico · Cefalosporina 3ª Geração",
+    "categoria": "antibioticos",
+    "mecanismoAcao": "Liga-se às PBPs inibindo a transpeptidação da parede celular bacteriana com elevada penetração no líquido cefalorraquidiano (LCR).",
+    "alerta": "Atenção: Não misturar com soluções com cálcio",
+    "alertaIcone": "warning",
+    "posologia": "Sépsis / Pielonefrite: 1–2 g IV 24/24h. Meningite bacteriana: 2 g IV de 12/12h.",
+    "indicacoes": [
+      "Meningite bacteriana aguda (empírica)",
+      "Sépsis de foco urinário, abdominal ou pulmonar",
+      "Pielonefrite aguda complicada"
+    ],
+    "contraindicacoes": [
+      "Anafilaxia prévia a cefalosporinas",
+      "Recém-nascidos hiperbilirrubinémicos ou sob cálcio IV"
+    ],
+    "interacoes": [
+      "Soluções IV contendo cálcio (precipitação)",
+      "Anticoagulantes cumarínicos"
+    ]
+  },
+  {
+    "id": "ciprofloxacina",
+    "nome": "Ciprofloxacina",
+    "classe": "Antibiótico · Fluoroquinolona",
+    "categoria": "antibioticos",
+    "mecanismoAcao": "Inibe a DNA girase e topoisomerase IV bacterianas, bloqueando a replicação do DNA em bacilos Gram-negativos (ex.: E. coli, Pseudomonas).",
+    "alerta": "Atenção: Risco de tendinite e prolongamento QT",
+    "alertaIcone": "warning",
+    "posologia": "Pielonefrite / Prostatite: 500 mg VO de 12/12h (7 dias na pielonefrite; 14–28 dias na prostatite).",
+    "indicacoes": [
+      "Pielonefrite aguda não complicada",
+      "Prostatite bacteriana aguda"
+    ],
+    "contraindicacoes": [
+      "Gravidez e pediatria (cartilagem de crescimento)",
+      "História de rotura tendinosa por quinolonas"
+    ],
+    "interacoes": [
+      "Antiácidos com Mg/Al, ferro e zinco bloqueiam absorção",
+      "Teofilina e varfarina (aumenta níveis)"
+    ]
+  },
+  {
+    "id": "omeprazol",
+    "nome": "Omeprazol",
+    "classe": "Gastroprotetor · IBP",
+    "categoria": "outros",
+    "mecanismoAcao": "Inibe irreversivelmente a bomba de protões H⁺/K⁺-ATPase nas células parietais gástricas, suprimindo fortemente a secreção ácida.",
+    "alerta": "Atenção: Tomar 30 min antes do pequeno-almoço",
+    "alertaIcone": "restaurant",
+    "posologia": "Úlcera péptica / DRGE: 20 a 40 mg VO 1x/dia durante 4 a 8 semanas.",
+    "indicacoes": [
+      "Úlcera péptica gástrica ou duodenal",
+      "Doença do refluxo gastroesofágico (DRGE)",
+      "Erradicação de H. pylori (em associação)"
+    ],
+    "contraindicacoes": [
+      "Hipersensibilidade a benzimidazóis substituídos"
+    ],
+    "interacoes": [
+      "Clopidogrel (reduz ativação via CYP2C19 — preferir pantoprazol)",
+      "Uso crónico pode reduzir absorção de magnésio e vitamina B12"
+    ]
+  },
+  {
+    "id": "ibuprofeno",
+    "nome": "Ibuprofeno",
+    "classe": "AINE · Anti-inflamatório",
+    "categoria": "analgesicos",
+    "mecanismoAcao": "Inibe reversivelmente as ciclo-oxigenases COX-1 e COX-2, reduzindo a síntese de prostaglandinas mediadoras de dor, inflamação e febre.",
+    "alerta": "Atenção: Evitar em doença renal e úlcera ativa",
+    "alertaIcone": "warning",
+    "posologia": "Adultos: 400 a 600 mg VO de 8/8h após refeições (máximo 2400 mg/dia; menor dose eficaz).",
+    "indicacoes": [
+      "Cólica nefrética (1ª linha analgésica)",
+      "Dor inflamatória articular e dismenorreia/endometriose"
+    ],
+    "contraindicacoes": [
+      "Insuficiência renal aguda/crónica grave",
+      "Úlcera péptica ativa ou hemorragia GI",
+      "3º trimestre de gravidez"
+    ],
+    "interacoes": [
+      "IECA + Diurético + AINE ('Triple Whammy' — risco elevado de IRA)",
+      "Anticoagulantes e lítio"
+    ]
+  },
+  {
+    "id": "sulfato-magnesio",
+    "nome": "Sulfato de Magnésio IV",
+    "classe": "Anticonvulsivante Obstétrico",
+    "categoria": "outros",
+    "mecanismoAcao": "Estabiliza membranas neuronais e bloqueia recetores NMDA no SNC, prevenindo e tratando convulsões eclâmpticas sem deprimir o feto.",
+    "alerta": "Atenção: Vigiar reflexo patelar, FR e diurese",
+    "alertaIcone": "emergency",
+    "posologia": "Esquema Zuspan: ataque 4 g IV lento (15–20 min), seguido de manutenção 1 g/h IV até 24h pós-parto.",
+    "indicacoes": [
+      "Prevenção de eclâmpsia na pré-eclâmpsia grave",
+      "Tratamento de 1ª linha da eclâmpsia"
+    ],
+    "contraindicacoes": [
+      "Miastenia gravis",
+      "Bloqueio auriculoventricular grave ou anúria (ajustar/suspender)"
+    ],
+    "interacoes": [
+      "Nifedipina (vigiar hipotensão e bloqueio neuromuscular)",
+      "Antídoto de toxicidade: Gluconato de Cálcio 10% IV"
+    ]
+  },
+  {
+    "id": "tansulosina",
+    "nome": "Tansulosina",
+    "classe": "Alfa-1 Bloqueador Seletivo",
+    "categoria": "outros",
+    "mecanismoAcao": "Antagoniza seletivamente os recetores alfa-1A adrenérgicos no colo vesical e músculo liso prostático, relaxando a saída urinária.",
+    "alerta": "Atenção: Pode causar tontura ortostática",
+    "alertaIcone": "warning",
+    "posologia": "Adultos: 0,4 mg VO 1 vez ao dia após a mesma refeição.",
+    "indicacoes": [
+      "Sintomas do trato urinário inferior na Hiperplasia Benigna da Próstata (HBP)",
+      "Terapêutica médica expulsiva em cálculos ureterais distais"
+    ],
+    "contraindicacoes": [
+      "História de hipotensão ortostática grave",
+      "Insuficiência hepática severa"
+    ],
+    "interacoes": [
+      "Inibidores fortes do CYP3A4",
+      "Informar oftalmologista antes de cirurgia de catarata (síndrome da íris flácida)"
+    ]
   }
 ]

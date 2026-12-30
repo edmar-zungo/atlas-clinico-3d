@@ -23,7 +23,9 @@ class _PharmacologyScreenState extends ConsumerState<PharmacologyScreen> {
     ('antibioticos', 'Antibióticos'),
     ('anti-hipertensores', 'Anti-hipertensores'),
     ('antimalaricos', 'Antimaláricos'),
+    ('endocrino', 'Endócrino'),
     ('analgesicos', 'Analgésicos'),
+    ('outros', 'Outros'),
   ];
 
   @override

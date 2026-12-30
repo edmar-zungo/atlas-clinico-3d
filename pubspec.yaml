@@ -17,6 +17,7 @@ dependencies:
   shared_preferences: ^2.3.3
   # Motor 3D realista offline para modelos .glb (PBR + Hotspots HTML/JS)
   model_viewer_plus: ^1.9.0
+  webview_flutter: ^4.10.0
 
 dev_dependencies:
   flutter_test:

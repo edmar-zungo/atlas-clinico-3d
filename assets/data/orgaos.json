@@ -5,17 +5,18 @@
     "nomeCompleto": "Coração & Vasos",
     "sistema": "cardiovascular",
     "sistemaLabel": "Sistema Cardiovascular",
+    "sexo": "ambos",
     "icone": "cardiology",
     "resumo": "Órgão muscular central responsável pelo bombeamento sanguíneo na circulação sistémica e pulmonar.",
     "hotspot": {
-      "x": 0.553,
-      "y": 0.589,
+      "x": 0.53,
+      "y": 0.34,
       "model": "cardiovascular.glb",
       "position": "0.03m 1.29m 0.07m",
       "normal": "0m 0m 1m"
     },
-    "totalDoencas": 8,
-    "totalFarmacos": 12,
+    "totalDoencas": 3,
+    "totalFarmacos": 4,
     "doencasIds": [
       "hipertensao-arterial",
       "insuficiencia-cardiaca",
@@ -28,20 +29,22 @@
     "nomeCompleto": "Pulmões & Vias Aéreas",
     "sistema": "respiratorio",
     "sistemaLabel": "Sistema Respiratório",
+    "sexo": "ambos",
     "icone": "pulmonology",
     "resumo": "Órgãos pareados onde ocorre a hematose alveolar (troca de oxigénio e dióxido de carbono).",
     "hotspot": {
-      "x": 0.34,
-      "y": 0.574,
+      "x": 0.41,
+      "y": 0.31,
       "model": "respiratorio.glb",
       "position": "-0.05m 1.30m 0.06m",
       "normal": "0m 0m 1m"
     },
-    "totalDoencas": 7,
-    "totalFarmacos": 9,
+    "totalDoencas": 3,
+    "totalFarmacos": 3,
     "doencasIds": [
       "pneumonia-comunitaria",
-      "asma-bronquica"
+      "asma-bronquica",
+      "dpoc"
     ]
   },
   {
@@ -50,20 +53,43 @@
     "nomeCompleto": "Fígado & Vias Biliares",
     "sistema": "digestivo",
     "sistemaLabel": "Sistema Digestivo",
+    "sexo": "ambos",
     "icone": "gastroenterology",
-    "resumo": "Maior glândula do corpo humano; desempenha funções metabólicas, de destoxificação e ciclo pré-eritrocitário na malária.",
+    "resumo": "Maior glândula do corpo humano; desempenha funções metabólicas, de destoxificação e síntese proteica.",
     "hotspot": {
       "x": 0.43,
-      "y": 0.727,
+      "y": 0.41,
       "model": "digestivo.glb",
       "position": "-0.045m 1.175m 0.06m",
       "normal": "0m 0m 1m"
     },
-    "totalDoencas": 5,
-    "totalFarmacos": 7,
+    "totalDoencas": 2,
+    "totalFarmacos": 2,
     "doencasIds": [
-      "malaria-grave",
-      "hepatite-viral"
+      "hepatite-viral",
+      "cirrose-hepatica"
+    ]
+  },
+  {
+    "id": "estomago",
+    "nome": "Estômago",
+    "nomeCompleto": "Estômago & Trato GI",
+    "sistema": "digestivo",
+    "sistemaLabel": "Sistema Digestivo",
+    "sexo": "ambos",
+    "icone": "gastroenterology",
+    "resumo": "Órgão muscular oco responsável pela digestão ácida e enzimática inicial dos alimentos.",
+    "hotspot": {
+      "x": 0.56,
+      "y": 0.43,
+      "model": "digestivo.glb",
+      "position": "0.04m 1.16m 0.06m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 1,
+    "totalFarmacos": 2,
+    "doencasIds": [
+      "ulcera-peptica"
     ]
   },
   {
@@ -72,20 +98,162 @@
     "nomeCompleto": "Cérebro & SNC",
     "sistema": "nervoso",
     "sistemaLabel": "Sistema Nervoso",
+    "sexo": "ambos",
     "icone": "neurology",
     "resumo": "Centro integrador do sistema nervoso central responsável pela cognição, motricidade, sensibilidade e homeostase.",
     "hotspot": {
-      "x": 0.5,
-      "y": 0.124,
+      "x": 0.50,
+      "y": 0.11,
       "model": "nervoso.glb",
       "position": "0m 1.64m 0.06m",
       "normal": "0m 0m 1m"
     },
-    "totalDoencas": 6,
-    "totalFarmacos": 10,
+    "totalDoencas": 3,
+    "totalFarmacos": 3,
     "doencasIds": [
       "avc-isquemico",
-      "malaria-grave"
+      "meningite-bacteriana",
+      "epilepsia"
+    ]
+  },
+  {
+    "id": "rins",
+    "nome": "Rins",
+    "nomeCompleto": "Rins & Trato Urinário",
+    "sistema": "urinario",
+    "sistemaLabel": "Sistema Urinário",
+    "sexo": "ambos",
+    "icone": "water_drop",
+    "resumo": "Órgãos retroperitoneais responsáveis pela filtração glomerular, equilíbrio hidroeletrolítico e regulação da pressão arterial.",
+    "hotspot": {
+      "x": 0.44,
+      "y": 0.47,
+      "model": "digestivo.glb",
+      "position": "-0.06m 1.10m 0.04m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 3,
+    "totalFarmacos": 3,
+    "doencasIds": [
+      "insuficiencia-renal-aguda",
+      "litiase-renal",
+      "pielonefrite-aguda"
+    ]
+  },
+  {
+    "id": "pancreas",
+    "nome": "Pâncreas & Tiroide",
+    "nomeCompleto": "Sistema Endócrino (Pâncreas / Tiroide)",
+    "sistema": "endocrino",
+    "sistemaLabel": "Sistema Endócrino",
+    "sexo": "ambos",
+    "icone": "biotech",
+    "resumo": "Glândulas endócrinas centrais no controlo glicémico (insulina/glucagon) e metabolismo basal (T3/T4).",
+    "hotspot": {
+      "x": 0.51,
+      "y": 0.22,
+      "model": "body_base.glb",
+      "position": "0.01m 1.12m 0.06m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 3,
+    "totalFarmacos": 3,
+    "doencasIds": [
+      "diabetes-mellitus-2",
+      "cetoacidose-diabetica",
+      "hipotiroidismo"
+    ]
+  },
+  {
+    "id": "esqueleto",
+    "nome": "Esqueleto & Músculos",
+    "nomeCompleto": "Sistema Musculoesquelético",
+    "sistema": "esqueletico",
+    "sistemaLabel": "Sistema Musculoesquelético",
+    "sexo": "ambos",
+    "icone": "accessibility",
+    "resumo": "Estrutura óssea, articular e muscular responsável pelo suporte corporal, locomoção e proteção visceral.",
+    "hotspot": {
+      "x": 0.62,
+      "y": 0.62,
+      "model": "esqueletico.glb",
+      "position": "0.08m 0.85m 0.06m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 2,
+    "totalFarmacos": 2,
+    "doencasIds": [
+      "osteoporose",
+      "artrite-reumatoide"
+    ]
+  },
+  {
+    "id": "prostata",
+    "nome": "Próstata & Vias Genitais",
+    "nomeCompleto": "Sistema Reprodutor Masculino",
+    "sistema": "reprodutor",
+    "sistemaLabel": "Reprodutor Masculino",
+    "sexo": "masculino",
+    "icone": "male",
+    "resumo": "Glândula acessória masculina situada sob a bexiga, envolvendo a uretra prostática.",
+    "hotspot": {
+      "x": 0.50,
+      "y": 0.54,
+      "model": "body_base.glb",
+      "position": "0.00m 0.82m 0.05m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 2,
+    "totalFarmacos": 2,
+    "doencasIds": [
+      "hiperplasia-benigna-prostata",
+      "prostatite-aguda"
+    ]
+  },
+  {
+    "id": "utero_ovarios",
+    "nome": "Útero & Ovários",
+    "nomeCompleto": "Sistema Reprodutor Feminino",
+    "sistema": "reprodutor",
+    "sistemaLabel": "Reprodutor Feminino",
+    "sexo": "feminino",
+    "icone": "female",
+    "resumo": "Órgãos pélvicos femininos responsáveis pela ovulação, ciclo hormonal e gestação.",
+    "hotspot": {
+      "x": 0.50,
+      "y": 0.53,
+      "model": "body_base.glb",
+      "position": "0.00m 0.86m 0.05m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 2,
+    "totalFarmacos": 2,
+    "doencasIds": [
+      "pre-eclampsia",
+      "endometriose"
+    ]
+  },
+  {
+    "id": "baco_linfatico",
+    "nome": "Baço & Sistema Imune",
+    "nomeCompleto": "Sistema Imunitário & Hematológico",
+    "sistema": "imunitario",
+    "sistemaLabel": "Imunitário & Infecioso",
+    "sexo": "ambos",
+    "icone": "hub",
+    "resumo": "Órgãos linfoides e circulação sanguínea responsáveis pela defesa contra agentes infeciosos e filtração eritrocitária.",
+    "hotspot": {
+      "x": 0.59,
+      "y": 0.40,
+      "model": "body_base.glb",
+      "position": "0.07m 1.15m 0.04m",
+      "normal": "0m 0m 1m"
+    },
+    "totalDoencas": 2,
+    "totalFarmacos": 3,
+    "doencasIds": [
+      "malaria-grave",
+      "sepsis-grave"
     ]
   }
 ]

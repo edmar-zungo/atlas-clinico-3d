@@ -19,11 +19,15 @@ class _MindMapsListScreenState extends ConsumerState<MindMapsListScreen> {
 
   static const _filters = [
     ('todos', 'Todos'),
-    ('infeccioso', 'Infecioso'),
     ('cardiovascular', 'Cardiovascular'),
     ('respiratorio', 'Respiratório'),
-    ('nervoso', 'Nervoso'),
     ('digestivo', 'Digestivo'),
+    ('nervoso', 'Nervoso'),
+    ('urinario', 'Urinário'),
+    ('endocrino', 'Endócrino'),
+    ('esqueletico', 'Musculoesquelético'),
+    ('reprodutor', 'Reprodutor'),
+    ('imunitario', 'Imunitário'),
   ];
 
   @override

@@ -31,6 +31,7 @@ class OrganModel {
     required this.nomeCompleto,
     required this.sistema,
     required this.sistemaLabel,
+    required this.sexo,
     required this.icone,
     required this.resumo,
     required this.hotspot,
@@ -44,12 +45,15 @@ class OrganModel {
   final String nomeCompleto;
   final String sistema;
   final String sistemaLabel;
+  final String sexo; // 'ambos', 'masculino', 'feminino'
   final String icone;
   final String resumo;
   final OrganHotspot hotspot;
   final int totalDoencas;
   final int totalFarmacos;
   final List<String> doencasIds;
+
+  bool matchesSex(String activeSex) => sexo == 'ambos' || sexo == activeSex;
 
   factory OrganModel.fromJson(Map<String, dynamic> json) {
     return OrganModel(
@@ -58,6 +62,7 @@ class OrganModel {
       nomeCompleto: json['nomeCompleto'] as String? ?? json['nome'] as String,
       sistema: json['sistema'] as String,
       sistemaLabel: json['sistemaLabel'] as String,
+      sexo: json['sexo'] as String? ?? 'ambos',
       icone: json['icone'] as String? ?? 'cardiology',
       resumo: json['resumo'] as String? ?? '',
       hotspot: OrganHotspot.fromJson(json['hotspot'] as Map<String, dynamic>),

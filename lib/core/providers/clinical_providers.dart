@@ -124,6 +124,29 @@ final flashcardsProvider = Provider<List<FlashcardModel>>((ref) {
   return cards;
 });
 
+/// Os 3 modos de apresentação 3D (todos com rotação 360° real):
+/// - [AtlasViewMode.hibrido]: Opção A — Corpo fotorealista M/F + inspeção 3D 360° por órgão
+/// - [AtlasViewMode.disseccao]: Opção B — Corpo 3D 360° com camadas (Esquelético/Muscular/Órgãos/Vascular/Nervoso) + opacidade
+/// - [AtlasViewMode.galeria]: Opção C — Galeria 3D 360° de órgãos em destaque + mini-mapa corporal M/F
+enum AtlasViewMode { hibrido, disseccao, galeria }
+
+/// Sexo anatómico selecionado no Atlas (filtra anatomia e patologias reprodutivas).
+enum BiologicalSex { masculino, feminino }
+
+/// Modo visual ativo no Atlas 3D (utilizador escolhe entre A, B ou C).
+final atlasViewModeProvider =
+    StateProvider<AtlasViewMode>((ref) => AtlasViewMode.hibrido);
+
+/// Sexo biológico ativo no Atlas.
+final biologicalSexProvider =
+    StateProvider<BiologicalSex>((ref) => BiologicalSex.masculino);
+
+/// Camada ativa no modo Dissecção 3D (Opção B).
+final dissectionLayerProvider = StateProvider<String>((ref) => 'completo');
+
+/// Opacidade da pele translúcida no modo Dissecção 3D (0.0 a 0.85).
+final skinOpacityProvider = StateProvider<double>((ref) => 0.24);
+
 /// Órgão atualmente selecionado no Atlas 3D (padrão: Coração).
 final selectedOrganIdProvider = StateProvider<String>((ref) => 'coracao');
 

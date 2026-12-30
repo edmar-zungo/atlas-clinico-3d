@@ -4,83 +4,67 @@
     "nome": "Malária",
     "nomeCompleto": "Malária (Paludismo)",
     "noPrincipal": "Malária (Plasmodium)",
-    "sistema": "infeccioso",
-    "sistemaLabel": "Infecioso · Sistémico",
+    "sistema": "imunitario",
+    "sistemaLabel": "Imunitário · Infecioso",
     "subtitulo": "Ciclo intra-eritrocitário febril · Plasmodium",
     "imagemAsset": "assets/images/malaria_3d_icon.jpg",
     "icone": "hub",
     "urgencia": false,
     "severidade": "moderada",
-    "orgaosRelacionados": ["figado", "cerebro"],
+    "orgaosRelacionados": ["baco_linfatico", "figado", "cerebro"],
     "resumo": "Infeção parasitária aguda causada por protozoários do género Plasmodium, com ciclo intra-eritrocitário febril.",
     "ramos": [
-      {
-        "titulo": "Transmissão",
-        "descricao": "Mosquito Anopheles fêmea (picada noturna) ou transfusão sanguínea.",
-        "cor": "teal",
-        "icone": "pest_control"
-      },
-      {
-        "titulo": "Sintomas Clássicos",
-        "descricao": "Febre alta cíclica, calafrios intensos, sudorese e cefaleia.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Convulsões, icterícia, alteração da consciência e anemia grave.",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Tratamento 1ª Linha",
-        "descricao": "Artemeter + Lumefantrina (ACT) oral por 3 dias com alimentos.",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Transmissão", "descricao": "Mosquito Anopheles fêmea (picada noturna) ou transfusão sanguínea.", "cor": "teal", "icone": "pest_control"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Febre alta cíclica, calafrios intensos, sudorese e cefaleia.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Convulsões, icterícia, alteração da consciência e anemia grave.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento 1ª Linha", "descricao": "Artemeter + Lumefantrina (ACT) oral por 3 dias com alimentos.", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Paroxismo Malárico",
-        "descricao": "Fase fria (calafrios), fase quente (febre > 39°C, mialgias) e fase de sudorese profusa.",
-        "alarme": false
-      },
-      {
-        "titulo": "Cefaleia Intensa e Astenia",
-        "descricao": "Dor frontal pulsátil associada a náuseas, vómitos e mal-estar geral marcado.",
-        "alarme": false
-      },
-      {
-        "titulo": "Alteração do Estado de Consciência",
-        "descricao": "Prostração, sonolência ou coma (malária cerebral) exigindo terapêutica parentérica imediata.",
-        "alarme": true
-      }
+      {"titulo": "Paroxismo Malárico", "descricao": "Fase fria (calafrios), fase quente (febre > 39°C, mialgias) e fase de sudorese profusa.", "alarme": false},
+      {"titulo": "Cefaleia Intensa e Astenia", "descricao": "Dor frontal pulsátil associada a náuseas, vómitos e mal-estar geral marcado.", "alarme": false},
+      {"titulo": "Alteração do Estado de Consciência", "descricao": "Prostração, sonolência ou coma (malária cerebral) exigindo terapêutica parentérica imediata.", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "Gota Espessa & Esfregaço Sanguíneo",
-        "descricao": "Microscopia por gota espessa (padrão-ouro para quantificação da parasitemia) e identificação da espécie."
-      },
-      {
-        "titulo": "Teste de Diagnóstico Rápido (TDR / RDT)",
-        "descricao": "Deteção imunocromatográfica de antigénios HRP2 ou pLDH em 15 minutos."
-      }
+      {"titulo": "Gota Espessa & Esfregaço Sanguíneo", "descricao": "Microscopia por gota espessa (padrão-ouro para quantificação da parasitemia) e identificação da espécie."},
+      {"titulo": "Teste de Diagnóstico Rápido (TDR / RDT)", "descricao": "Deteção imunocromatográfica de antigénios HRP2 ou pLDH em 15 minutos."}
     ],
     "tratamento": [
-      {
-        "classe": "Terapia Combinada (ACT)",
-        "farmaco": "Artemeter + Lumefantrina",
-        "farmacoId": "artemeter-lumefantrina",
-        "nota": "Malária não complicada: esquema oral de 3 dias (6 doses) administrado com alimentos lipídicos."
-      },
-      {
-        "classe": "Derivado da Artemisinina IV",
-        "farmaco": "Artesunato IV",
-        "farmacoId": "artesunato-iv",
-        "nota": "Malária grave: administração intravenosa imediata (0h, 12h, 24h) seguida de esquema oral completo."
-      }
+      {"classe": "Terapia Combinada (ACT)", "farmaco": "Artemeter + Lumefantrina", "farmacoId": "artemeter-lumefantrina", "nota": "Malária não complicada: esquema oral de 3 dias (6 doses) administrado com alimentos lipídicos."},
+      {"classe": "Derivado da Artemisinina IV", "farmaco": "Artesunato IV", "farmacoId": "artesunato-iv", "nota": "Malária grave: administração intravenosa imediata (0h, 12h, 24h) seguida de esquema oral completo."}
     ],
     "sinaisAlarme": ["Convulsões", "Icterícia", "Hipoglicemia", "Alteração da consciência", "Anemia grave"]
+  },
+  {
+    "id": "sepsis-grave",
+    "nome": "Sépsis & Choque Séptico",
+    "nomeCompleto": "Sépsis e Choque Séptico",
+    "noPrincipal": "Sépsis · Disfunção Orgânica",
+    "sistema": "imunitario",
+    "sistemaLabel": "Imunitário · Urgência",
+    "subtitulo": "Resposta desregulada à infeção · Hora de Ouro",
+    "icone": "emergency",
+    "urgencia": true,
+    "severidade": "critica",
+    "orgaosRelacionados": ["baco_linfatico", "coracao", "rins"],
+    "resumo": "Disfunção orgânica potencialmente fatal causada por resposta inflamatória desregulada do hospedeiro a uma infeção.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Tempestade de citocinas, vasodilatação periférica, aumento da permeabilidade capilar e hipoperfusão tecidual.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sinais Clínicos", "descricao": "Febre ou hipotermia, taquicardia, taquipneia, confusão mental e oligúria.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Hipotensão refratária a fluidos (PAM < 65 mmHg), lactato > 2 mmol/L e pele marmoreada.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Conduta na 1ª Hora", "descricao": "Hemoculturas, antibiótico IV de largo espetro (ex.: Ceftriaxona), cristaloide 30 mL/kg e vasopressor se choque.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Alteração Mental e Taquipneia", "descricao": "Critérios rápidos de gravidade (qSOFA: FR ≥ 22, PAS ≤ 100 mmHg, confusão).", "alarme": true},
+      {"titulo": "Hipoperfusão Periférica", "descricao": "Tempo de preenchimento capilar > 3s, extremidades frias e redução do débito urinário.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Escore SOFA & Lactato Sérico", "descricao": "Aumento ≥ 2 pontos no SOFA associado a foco infecioso suspeito ou confirmado."},
+      {"titulo": "Hemoculturas & Foco Infecioso", "descricao": "Colheita de 2 pares de hemoculturas antes do antibiótico (sem atrasar o início > 1h)."}
+    ],
+    "tratamento": [
+      {"classe": "Cefalosporina 3ª Geração", "farmaco": "Ceftriaxona IV", "farmacoId": "ceftriaxona", "nota": "Antibioticoterapia empírica IV imediata na 1ª hora + reposição volémica com cristaloides."}
+    ],
+    "sinaisAlarme": ["PAM < 65 mmHg", "Lactato > 2 mmol/L", "Oligúria / Anúria", "Confusão aguda"]
   },
   {
     "id": "hipertensao-arterial",
@@ -93,74 +77,25 @@
     "icone": "monitor_heart",
     "urgencia": false,
     "severidade": "moderada",
-    "orgaosRelacionados": ["coracao", "cerebro"],
+    "orgaosRelacionados": ["coracao", "cerebro", "rins"],
     "resumo": "Elevação sustentada da pressão arterial sistólica ≥ 140 mmHg e/ou diastólica ≥ 90 mmHg, principal fator de risco cardiovascular modificável.",
     "ramos": [
-      {
-        "titulo": "Fisiopatologia",
-        "descricao": "Aumento da resistência vascular periférica, ativação do sistema renina-angiotensina-aldosterona (SRAA) e retenção de sódio.",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Apresentação Clínica",
-        "descricao": "Frequentemente assintomática ('assassino silencioso'); pode cursar com cefaleia occipital matinal e tonturas.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Emergência hipertensiva: PA ≥ 180/120 mmHg com dor torácica, dispneia, défice neurológico ou papiledema.",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Tratamento 1ª Linha",
-        "descricao": "IECA/ARA-II, Bloqueadores dos Canais de Cálcio ou Diuréticos Tiazídicos (ex.: Hidroclorotiazida) + mudanças de estilo de vida.",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Fisiopatologia", "descricao": "Aumento da resistência vascular periférica, ativação do sistema renina-angiotensina-aldosterona (SRAA) e retenção de sódio.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Apresentação Clínica", "descricao": "Frequentemente assintomática; pode cursar com cefaleia occipital matinal e tonturas.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Emergência hipertensiva: PA ≥ 180/120 mmHg com dor torácica, dispneia ou défice neurológico.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento 1ª Linha", "descricao": "IECA/ARA-II, Bloqueadores dos Canais de Cálcio ou Diuréticos Tiazídicos (ex.: Hidroclorotiazida).", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Evolução Silenciosa",
-        "descricao": "A maioria dos doentes não apresenta sintomas até surgirem lesões de órgãos-alvo.",
-        "alarme": false
-      },
-      {
-        "titulo": "Cefaleia Occipital e Visão Turva",
-        "descricao": "Podem ocorrer em picos hipertensivos ou retinopatia hipertensiva.",
-        "alarme": false
-      },
-      {
-        "titulo": "Lesão Aguda de Órgão-Alvo",
-        "descricao": "Dor precordial, edema agudo do pulmão ou encefalopatia hipertensiva requerem redução controlada em urgência.",
-        "alarme": true
-      }
+      {"titulo": "Evolução Silenciosa", "descricao": "A maioria dos doentes não apresenta sintomas até surgirem lesões de órgãos-alvo.", "alarme": false},
+      {"titulo": "Lesão Aguda de Órgão-Alvo", "descricao": "Dor precordial, edema agudo do pulmão ou encefalopatia hipertensiva requerem redução controlada em urgência.", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "Medição Repetida em Consultório",
-        "descricao": "Duas ou mais medições elevadas (≥ 140/90 mmHg) em consultas distintas com técnica padronizada."
-      },
-      {
-        "titulo": "MAPA 24h / AMPA",
-        "descricao": "Confirmação do diagnóstico e exclusão de hipertensão da bata branca ou mascarada."
-      }
+      {"titulo": "Medição Repetida em Consultório", "descricao": "Duas ou mais medições elevadas (≥ 140/90 mmHg) em consultas distintas com técnica padronizada."},
+      {"titulo": "MAPA 24h / AMPA", "descricao": "Confirmação do diagnóstico e exclusão de hipertensão da bata branca."}
     ],
     "tratamento": [
-      {
-        "classe": "Diurético Tiazídico",
-        "farmaco": "Hidroclorotiazida",
-        "farmacoId": "hidroclorotiazida",
-        "nota": "12,5 a 25 mg/dia VO; monitorizar eletrólitos (K⁺, Na⁺) e função renal."
-      },
-      {
-        "classe": "IECA",
-        "farmaco": "Enalapril",
-        "farmacoId": "enalapril",
-        "nota": "5 a 20 mg VO 1–2x/dia; proteção renal e cardiovascular. Contraindicado na gravidez."
-      }
+      {"classe": "Diurético Tiazídico", "farmaco": "Hidroclorotiazida", "farmacoId": "hidroclorotiazida", "nota": "12,5 a 25 mg/dia VO; monitorizar eletrólitos (K⁺, Na⁺)."},
+      {"classe": "IECA", "farmaco": "Enalapril", "farmacoId": "enalapril", "nota": "5 a 20 mg VO 1–2x/dia; proteção renal e cardiovascular. Contraindicado na gravidez."}
     ],
     "sinaisAlarme": ["Dor torácica", "Dispneia súbita", "Défice neurológico focal", "PA ≥ 180/120 mmHg"]
   },
@@ -178,71 +113,22 @@
     "orgaosRelacionados": ["coracao", "pulmoes"],
     "resumo": "Síndrome clínica complexa caracterizada pela incapacidade do coração em manter débito adequado ou fazê-lo apenas com pressões de enchimento elevadas.",
     "ramos": [
-      {
-        "titulo": "Fisiopatologia",
-        "descricao": "Disfunção ventricular sistólica (FEVE reduzida) ou diastólica, com ativação neuro-hormonal compensatória.",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Sintomas de Congestão",
-        "descricao": "Dispneia de esforço, ortopneia, dispneia paroxística noturna e edema dos membros inferiores.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Edema agudo do pulmão, hipotensão com má perfusão periférica e oligúria (choque cardiogénico).",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Terapêutica Base",
-        "descricao": "IECA/ARNI, Betabloqueadores, Antagonistas da Aldosterona, iSGLT2 e diuréticos para controlo volémico.",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Fisiopatologia", "descricao": "Disfunção ventricular sistólica (FEVE reduzida) ou diastólica, com ativação neuro-hormonal compensatória.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas de Congestão", "descricao": "Dispneia de esforço, ortopneia, dispneia paroxística noturna e edema dos membros inferiores.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Edema agudo do pulmão, hipotensão com má perfusão periférica e oligúria.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Terapêutica Base", "descricao": "IECA/ARNI, Betabloqueadores, Antagonistas da Aldosterona, iSGLT2 e Furosemida para congestão.", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Dispneia e Ortopneia",
-        "descricao": "Falta de ar progressiva aos esforços e necessidade de várias almofadas ao deitar.",
-        "alarme": false
-      },
-      {
-        "titulo": "Edema Periférico e Turgescência Jugular",
-        "descricao": "Sinais clássicos de congestão venosa sistémica e retenção hidrossalina.",
-        "alarme": false
-      },
-      {
-        "titulo": "Edema Agudo do Pulmão",
-        "descricao": "Insuficiência respiratória aguda com crepitações difusas e expetoração rosada.",
-        "alarme": true
-      }
+      {"titulo": "Dispneia e Ortopneia", "descricao": "Falta de ar progressiva aos esforços e necessidade de várias almofadas ao deitar.", "alarme": false},
+      {"titulo": "Edema Agudo do Pulmão", "descricao": "Insuficiência respiratória aguda com crepitações difusas e expetoração rosada.", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "Ecocardiograma Transtorácico",
-        "descricao": "Avaliação da Fração de Ejeção do Ventrículo Esquerdo (FEVE) e anomalias valvulares."
-      },
-      {
-        "titulo": "Peptídeos Natriuréticos (BNP / NT-proBNP)",
-        "descricao": "Elevado valor preditivo negativo para exclusão de IC descompensada."
-      }
+      {"titulo": "Ecocardiograma Transtorácico", "descricao": "Avaliação da Fração de Ejeção do Ventrículo Esquerdo (FEVE) e anomalias valvulares."},
+      {"titulo": "Peptídeos Natriuréticos (BNP / NT-proBNP)", "descricao": "Elevado valor preditivo negativo para exclusão de IC descompensada."}
     ],
     "tratamento": [
-      {
-        "classe": "IECA",
-        "farmaco": "Enalapril",
-        "farmacoId": "enalapril",
-        "nota": "Reduz mortalidade e remodelamento ventricular na IC com FEVE reduzida."
-      },
-      {
-        "classe": "Diurético Tiazídico / Ansa",
-        "farmaco": "Hidroclorotiazida",
-        "farmacoId": "hidroclorotiazida",
-        "nota": "Alívio de sintomas congestivos (em associação quando necessário)."
-      }
+      {"classe": "IECA", "farmaco": "Enalapril", "farmacoId": "enalapril", "nota": "Reduz mortalidade e remodelamento ventricular na IC com FEVE reduzida."},
+      {"classe": "Diurético de Ansa", "farmaco": "Furosemida", "farmacoId": "furosemida", "nota": "Alívio rápido de congestão pulmonar e edema periférico."}
     ],
     "sinaisAlarme": ["Edema agudo do pulmão", "Hipotensão / Choque", "SatO₂ < 90%", "Oligúria"]
   },
@@ -260,60 +146,21 @@
     "orgaosRelacionados": ["coracao"],
     "resumo": "Necrose miocárdica aguda secundária a isquemia prolongada, habitualmente por rutura de placa aterosclerótica e trombose coronária.",
     "ramos": [
-      {
-        "titulo": "Fisiopatologia",
-        "descricao": "Oclusão trombótica aguda de artéria coronária epicárdica com desequilíbrio oferta/consumo de O₂.",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Sintomas Típicos",
-        "descricao": "Dor retroesternal opressiva > 20 min, irradiação para MSE/mandíbula, sudorese fria e náuseas.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Arritmias ventriculares (FV/TV), choque cardiogénico, bradicardia extrema ou síncope.",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Conduta Imediata",
-        "descricao": "ECG em < 10 min, AAS 150–300 mg mastigado, dupla antiagregação e reperfusão urgente (ICP/fibrinólise).",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Fisiopatologia", "descricao": "Oclusão trombótica aguda de artéria coronária epicárdica com desequilíbrio oferta/consumo de O₂.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Típicos", "descricao": "Dor retroesternal opressiva > 20 min, irradiação para MSE/mandíbula, sudorese fria e náuseas.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Arritmias ventriculares (FV/TV), choque cardiogénico, bradicardia extrema ou síncope.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Conduta Imediata", "descricao": "ECG em < 10 min, AAS 150–300 mg mastigado, dupla antiagregação e reperfusão urgente.", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Angina Prolongada em Repouso",
-        "descricao": "Dor torácica em aperto que não alivia com repouso nem nitratos sublinguais.",
-        "alarme": true
-      },
-      {
-        "titulo": "Sintomas Neurovegetativos",
-        "descricao": "Diaforese profusa, palidez, dispneia e sensação de morte iminente.",
-        "alarme": false
-      }
+      {"titulo": "Angina Prolongada em Repouso", "descricao": "Dor torácica em aperto que não alivia com repouso nem nitratos sublinguais.", "alarme": true},
+      {"titulo": "Sintomas Neurovegetativos", "descricao": "Diaforese profusa, palidez, dispneia e sensação de morte iminente.", "alarme": false}
     ],
     "diagnostico": [
-      {
-        "titulo": "ECG de 12 Derivações (< 10 minutos)",
-        "descricao": "Diferenciação imediata entre IAM com supradesnivelamento de ST (IAMCSST) e sem supra (IAMSSST)."
-      },
-      {
-        "titulo": "Troponina Cardíaca de Alta Sensibilidade",
-        "descricao": "Curva de elevação/queda confirma lesão miocárdica aguda."
-      }
+      {"titulo": "ECG de 12 Derivações (< 10 minutos)", "descricao": "Diferenciação imediata entre IAMCSST e IAMSSST."},
+      {"titulo": "Troponina Cardíaca de Alta Sensibilidade", "descricao": "Curva de elevação/queda confirma lesão miocárdica aguda."}
     ],
     "tratamento": [
-      {
-        "classe": "Antiagregante Plaquetário",
-        "farmaco": "Ácido Acetilsalicílico (AAS)",
-        "farmacoId": "acido-acetilsalicilico",
-        "nota": "Dose de ataque 150–300 mg mastigável imediatamente na suspeita de SCA."
-      }
+      {"classe": "Antiagregante Plaquetário", "farmaco": "Ácido Acetilsalicílico (AAS)", "farmacoId": "acido-acetilsalicilico", "nota": "Dose de ataque 150–300 mg mastigável imediatamente na suspeita de SCA."}
     ],
     "sinaisAlarme": ["Supradesnivelamento ST", "Instabilidade hemodinâmica", "Arritmias malignas", "Edema pulmonar"]
   },
@@ -331,60 +178,21 @@
     "orgaosRelacionados": ["pulmoes"],
     "resumo": "Infeção aguda do parênquima pulmonar adquirida fora do ambiente hospitalar, frequentemente causada por Streptococcus pneumoniae.",
     "ramos": [
-      {
-        "titulo": "Etiologia Principal",
-        "descricao": "Streptococcus pneumoniae, Haemophilus influenzae e agentes atípicos (Mycoplasma, Legionella).",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Sintomas Clássicos",
-        "descricao": "Tosse produtiva purulenta, febre alta, dor torácica pleurítica e taquipneia.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Confusão mental, FR ≥ 30 irpm, hipotensão, SatO₂ < 90% ou envolvimento multilobar.",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Tratamento 1ª Linha",
-        "descricao": "Amoxicilina + Ác. Clavulânico (ou Amoxicilina em casos leves sem comorbilidades).",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Etiologia Principal", "descricao": "Streptococcus pneumoniae, Haemophilus influenzae e agentes atípicos (Mycoplasma, Legionella).", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Tosse produtiva purulenta, febre alta, dor torácica pleurítica e taquipneia.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Confusão mental, FR ≥ 30 irpm, hipotensão, SatO₂ < 90% ou envolvimento multilobar.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento 1ª Linha", "descricao": "Amoxicilina + Ác. Clavulânico (ou Ceftriaxona IV se internamento).", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Síndrome de Consolidação Pulmonar",
-        "descricao": "Tosse produtiva, febre, crepitações inspiratórias focais e macicez à percussão.",
-        "alarme": false
-      },
-      {
-        "titulo": "Insuficiência Respiratória Aguda",
-        "descricao": "Cianose, tiragem intercostal e hipoxemia marcada (critério de internamento).",
-        "alarme": true
-      }
+      {"titulo": "Síndrome de Consolidação Pulmonar", "descricao": "Tosse produtiva, febre, crepitações inspiratórias focais e macicez à percussão.", "alarme": false},
+      {"titulo": "Insuficiência Respiratória Aguda", "descricao": "Cianose, tiragem intercostal e hipoxemia marcada (critério de internamento).", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "Radiografia de Tórax",
-        "descricao": "Infiltrado alveolar ou consolidação lobar com broncograma aéreo."
-      },
-      {
-        "titulo": "Escore CURB-65",
-        "descricao": "Estratificação de gravidade (Confusão, Ureia, FR ≥ 30, PA baixa, Idade ≥ 65)."
-      }
+      {"titulo": "Radiografia de Tórax", "descricao": "Infiltrado alveolar ou consolidação lobar com broncograma aéreo."},
+      {"titulo": "Escore CURB-65", "descricao": "Estratificação de gravidade (Confusão, Ureia, FR ≥ 30, PA baixa, Idade ≥ 65)."}
     ],
     "tratamento": [
-      {
-        "classe": "Antibiótico · Betalactâmico",
-        "farmaco": "Amoxicilina + Ác. Clavulânico",
-        "farmacoId": "amoxicilina-clavulanico",
-        "nota": "875/125 mg VO de 12/12h por 5 a 7 dias em regime ambulatório com comorbilidades."
-      }
+      {"classe": "Antibiótico · Betalactâmico", "farmaco": "Amoxicilina + Ác. Clavulânico", "farmacoId": "amoxicilina-clavulanico", "nota": "875/125 mg VO de 12/12h por 5 a 7 dias em regime ambulatório com comorbilidades."}
     ],
     "sinaisAlarme": ["FR ≥ 30 irpm", "Confusão mental aguda", "Hipotensão arterial", "SatO₂ < 90%"]
   },
@@ -402,120 +210,53 @@
     "orgaosRelacionados": ["pulmoes"],
     "resumo": "Doença inflamatória crónica das vias aéreas caracterizada por hiperreatividade brônquica e obstrução variável ao fluxo aéreo.",
     "ramos": [
-      {
-        "titulo": "Fisiopatologia",
-        "descricao": "Inflamação eosinofílica das vias aéreas, edema mucoso, hipersecreção e broncoconstrição.",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Sintomas Clássicos",
-        "descricao": "Sibilância expiratória, dispneia episódica, opressão torácica e tosse noturna.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Tórax silencioso, incapacidade de completar frases, cianose e exaustão respiratória.",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Tratamento",
-        "descricao": "Corticoide inalatório (controlo) + broncodilatador SABA (Salbutamol) em crise aguda.",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Fisiopatologia", "descricao": "Inflamação eosinofílica das vias aéreas, edema mucoso, hipersecreção e broncoconstrição.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Sibilância expiratória, dispneia episódica, opressão torácica e tosse noturna.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Tórax silencioso, incapacidade de completar frases, cianose e exaustão respiratória.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Corticoide inalatório (controlo) + broncodilatador SABA (Salbutamol) em crise aguda.", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Sibilância e Tosse Noturna",
-        "descricao": "Episódios desencadeados por alergénios, exercício, ar frio ou infeções virais.",
-        "alarme": false
-      },
-      {
-        "titulo": "Crise Asmática Grave",
-        "descricao": "Uso de musculatura acessória, pulso paradoxal e diminuição do murmúrio vesicular.",
-        "alarme": true
-      }
+      {"titulo": "Sibilância e Tosse Noturna", "descricao": "Episódios desencadeados por alergénios, exercício, ar frio ou infeções virais.", "alarme": false},
+      {"titulo": "Crise Asmática Grave", "descricao": "Uso de musculatura acessória, pulso paradoxal e diminuição do murmúrio vesicular.", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "Espirometria com Prova Broncodilatadora",
-        "descricao": "Padrão obstrutivo (VEF1/CVF reduzido) com aumento de VEF1 ≥ 12% e ≥ 200 mL após broncodilatador."
-      }
+      {"titulo": "Espirometria com Prova Broncodilatadora", "descricao": "Padrão obstrutivo (VEF1/CVF reduzido) com aumento de VEF1 ≥ 12% e ≥ 200 mL após broncodilatador."}
     ],
     "tratamento": [
-      {
-        "classe": "Broncodilatador · Beta-2 Agonista",
-        "farmaco": "Salbutamol",
-        "farmacoId": "salbutamol",
-        "nota": "Alívio rápido do broncoespasmo por via inalatória (aerossol ou nebulização)."
-      }
+      {"classe": "Broncodilatador · Beta-2 Agonista", "farmaco": "Salbutamol", "farmacoId": "salbutamol", "nota": "Alívio rápido do broncoespasmo por via inalatória."}
     ],
     "sinaisAlarme": ["Tórax silencioso", "Cianose central", "Incapacidade de falar", "Sonolência / Confusão"]
   },
   {
-    "id": "avc-isquemico",
-    "nome": "AVC Isquémico",
-    "nomeCompleto": "Acidente Vascular Cerebral Isquémico",
-    "noPrincipal": "AVC Isquémico Agudo",
-    "sistema": "nervoso",
-    "sistemaLabel": "Sistema Nervoso · Urgência",
-    "subtitulo": "Défice neurológico focal súbito · Janela terapêutica",
-    "icone": "neurology",
-    "urgencia": true,
-    "severidade": "critica",
-    "orgaosRelacionados": ["cerebro"],
-    "resumo": "Interrupção aguda do fluxo sanguíneo cerebral por trombose ou embolia, levando a isquemia e necrose do tecido encefálico.",
+    "id": "dpoc",
+    "nome": "DPOC",
+    "nomeCompleto": "Doença Pulmonar Obstrutiva Crónica",
+    "noPrincipal": "DPOC · Limitação Fixa ao Fluxo Aéreo",
+    "sistema": "respiratorio",
+    "sistemaLabel": "Sistema Respiratório",
+    "subtitulo": "Enfisema e bronquite crónica · Tabagismo",
+    "icone": "pulmonology",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["pulmoes"],
+    "resumo": "Doença respiratória progressiva associada à exposição crónica a partículas nocivas (tabaco/biomassa), com obstrução não totalmente reversível.",
     "ramos": [
-      {
-        "titulo": "Fisiopatologia",
-        "descricao": "Oclusão arterial cerebral com zona de núcleo isquémico central e penumbra potencialmente salvável.",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Sinais FAST",
-        "descricao": "Assimetria facial, perda súbita de força num braço (hemiparesia) e alteração da fala (disartria/afasia).",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Rebaixamento súbito da consciência, anisocoria ou cefaleia em trovoada (excluir hemorragia).",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Conduta Urgente",
-        "descricao": "TC crânio imediata para excluir hemorragia; trombólise EV até 4,5h e antiagregação secundária.",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Fisiopatologia", "descricao": "Destruição alveolar (enfisema) + inflamação crónica brônquica com aprisionamento aéreo.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Dispneia progressiva aos esforços, tosse crónica produtiva e tórax em tonel.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Exacerbação com hipercapnia (sonolência/acidose respiratória) e hipoxemia grave.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Abordagem", "descricao": "Cessação tabágica, broncodilatadores inalatórios (LAMA/LABA + Salbutamol SOS) e oxigenoterapia controlada (alvo 88–92%).", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Défice Motor ou Sensitivo Súbito",
-        "descricao": "Hemiparesia contralateral, desvio da comissura labial e alteração visual.",
-        "alarme": true
-      }
+      {"titulo": "Tosse Crónica e Dispneia Progressiva", "descricao": "Expetoração matinal persistente e redução gradual da tolerância ao exercício.", "alarme": false},
+      {"titulo": "Exacerbação Hipercápnica", "descricao": "Confusão, asterixis e fadiga respiratória — evitar hiperóxia descontrolada.", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "TC de Crânio sem Contraste (Urgente)",
-        "descricao": "Primeiro exame obrigatório para diferenciar AVC isquémico de hemorrágico."
-      }
+      {"titulo": "Espirometria Pós-Broncodilatador", "descricao": "Relação VEF1/CVF < 0,70 persistente após broncodilatador confirma limitação fixa."}
     ],
     "tratamento": [
-      {
-        "classe": "Antiagregante Plaquetário",
-        "farmaco": "Ácido Acetilsalicílico (AAS)",
-        "farmacoId": "acido-acetilsalicilico",
-        "nota": "Prevenção secundária após exclusão de hemorragia intracraniana."
-      }
+      {"classe": "Broncodilatador de Alívio", "farmaco": "Salbutamol", "farmacoId": "salbutamol", "nota": "Usado nas exacerbações agudas associado a corticoterapia sistémica curta e antibiótico se purulência."}
     ],
-    "sinaisAlarme": ["Início < 4,5 horas (Código AVC)", "Rebaixamento do nível de consciência", "Disfagia aguda"]
+    "sinaisAlarme": ["SatO₂ < 88%", "Sonolência / Acidose respiratória", "Uso intenso de músculos acessórios"]
   },
   {
     "id": "hepatite-viral",
@@ -531,57 +272,544 @@
     "orgaosRelacionados": ["figado"],
     "resumo": "Processo inflamatório difuso do parênquima hepático causado por vírus hepatotrópicos (VHA, VHB, VHC), com elevação marcada das transaminases.",
     "ramos": [
-      {
-        "titulo": "Transmissão",
-        "descricao": "Fecal-oral (VHA/VHE) ou parentérica/sexual/vertical (VHB/VHC).",
-        "cor": "teal",
-        "icone": "hub"
-      },
-      {
-        "titulo": "Sintomas Clássicos",
-        "descricao": "Icterícia mucocutânea, colúria, acolia fecal, astenia intensa e dor no hipocôndrio direito.",
-        "cor": "amber",
-        "icone": "thermostat"
-      },
-      {
-        "titulo": "Sinais de Alarme",
-        "descricao": "Encefalopatia hepática (asterixis, confusão) e coagulopatia (INR ≥ 1,5) — hepatite fulminante.",
-        "cor": "coral",
-        "icone": "warning"
-      },
-      {
-        "titulo": "Abordagem",
-        "descricao": "Suporte clínico, hidratação, evitar hepatotóxicos (álcool, excesso de paracetamol) e antivirais quando indicados.",
-        "cor": "indigo",
-        "icone": "medication"
-      }
+      {"titulo": "Transmissão", "descricao": "Fecal-oral (VHA/VHE) ou parentérica/sexual/vertical (VHB/VHC).", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Icterícia mucocutânea, colúria, acolia fecal, astenia intensa e dor no hipocôndrio direito.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Encefalopatia hepática (asterixis, confusão) e coagulopatia (INR ≥ 1,5) — hepatite fulminante.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Abordagem", "descricao": "Suporte clínico, hidratação, evitar hepatotóxicos (álcool, excesso de paracetamol).", "cor": "indigo", "icone": "medication"}
     ],
     "sintomas": [
-      {
-        "titulo": "Síndrome Ictérica",
-        "descricao": "Coloração amarelada das escleras e pele, urina escura e fezes claras.",
-        "alarme": false
-      },
-      {
-        "titulo": "Insuficiência Hepática Aguda",
-        "descricao": "Sonolência, confusão mental e hemorragias mucocutâneas.",
-        "alarme": true
-      }
+      {"titulo": "Síndrome Ictérica", "descricao": "Coloração amarelada das escleras e pele, urina escura e fezes claras.", "alarme": false},
+      {"titulo": "Insuficiência Hepática Aguda", "descricao": "Sonolência, confusão mental e hemorragias mucocutâneas.", "alarme": true}
     ],
     "diagnostico": [
-      {
-        "titulo": "Bioquímica Hepática & Serologias",
-        "descricao": "Elevação acentuada de ALT/AST (> 10x LSN), bilirrubinas e pesquisa de IgM anti-VHA / HBsAg / anti-VHC."
-      }
+      {"titulo": "Bioquímica Hepática & Serologias", "descricao": "Elevação acentuada de ALT/AST (> 10x LSN), bilirrubinas e pesquisa de IgM anti-VHA / HBsAg / anti-VHC."}
     ],
     "tratamento": [
-      {
-        "classe": "Analgésico / Antipirético (com cautela)",
-        "farmaco": "Paracetamol",
-        "farmacoId": "paracetamol",
-        "nota": "Evitar doses elevadas; contraindicado na insuficiência hepática grave."
-      }
+      {"classe": "Suporte Sintomático (com cautela)", "farmaco": "Paracetamol", "farmacoId": "paracetamol", "nota": "Evitar doses elevadas (≤ 2 g/dia); contraindicado na insuficiência hepática grave."}
     ],
     "sinaisAlarme": ["Encefalopatia hepática", "INR ≥ 1,5", "Hipoglicemia persistente"]
+  },
+  {
+    "id": "cirrose-hepatica",
+    "nome": "Cirrose Hepática",
+    "nomeCompleto": "Cirrose Hepática & Hipertensão Portal",
+    "noPrincipal": "Cirrose · Fibrose Hepática Avançada",
+    "sistema": "digestivo",
+    "sistemaLabel": "Sistema Digestivo",
+    "subtitulo": "Ascite, varizes esofágicas e insuficiência hepática",
+    "icone": "gastroenterology",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["figado"],
+    "resumo": "Estádio final de hepatopatias crónicas (álcool, VHB/VHC, esteatose) caracterizado por fibrose difusa, nódulos de regeneração e hipertensão portal.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Fibrose sinusoidal aumenta a resistência ao fluxo portal, gerando ascite, esplenomegalia e colaterais venosas.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sinais Clínicos", "descricao": "Ascite, aranhas vasculares, eritema palmar, icterícia e ginecomastia.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Hematémese por rotura de varizes, peritonite bacteriana espontânea (PBE) e encefalopatia.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Abstinência alcoólica, restrição de sódio, diuréticos (espironolactona + Furosemida) e profilaxia de varizes.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Ascite e Estigmas Hepáticos", "descricao": "Distensão abdominal por líquido ascítico e circulação colateral abdominal.", "alarme": false},
+      {"titulo": "Hemorragia Digestiva Alta Varicosa", "descricao": "Vómitos com sangue vivo e instabilidade hemodinâmica (emergência endoscópica).", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Ecografia Abdominal & Elastografia", "descricao": "Fígado de contornos nodulares, hipertensão portal e rigidez hepática elevada; classificação Child-Pugh / MELD."}
+    ],
+    "tratamento": [
+      {"classe": "Diurético de Ansa", "farmaco": "Furosemida", "farmacoId": "furosemida", "nota": "Associada a espironolactona para controlo da ascite, vigiando eletrólitos e função renal."}
+    ],
+    "sinaisAlarme": ["Hematémese / Melena", "Febre + dor abdominal (PBE)", "Confusão / Asterixis"]
+  },
+  {
+    "id": "ulcera-peptica",
+    "nome": "Úlcera Péptica",
+    "nomeCompleto": "Doença Ulcerosa Péptica (Gástrica/Duodenal)",
+    "noPrincipal": "Úlcera Péptica · H. pylori / AINEs",
+    "sistema": "digestivo",
+    "sistemaLabel": "Sistema Digestivo",
+    "subtitulo": "Epigastralgia em queimor · Proteção gástrica",
+    "icone": "gastroenterology",
+    "urgencia": false,
+    "severidade": "leve",
+    "orgaosRelacionados": ["estomago"],
+    "resumo": "Solução de continuidade da mucosa gástrica ou duodenal causada por desequilíbrio entre fatores agressivos (ácido/pepsina, H. pylori, AINEs) e defesa mucosa.",
+    "ramos": [
+      {"titulo": "Causas Principais", "descricao": "Infeção por Helicobacter pylori e uso prolongado de anti-inflamatórios não esteroides (AINEs).", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Dor epigástrica em queimor relacionada com as refeições, pirose e plenitude pós-prandial.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Hematémese, melena (fezes negras), anemia, perda ponderal ou abdómen em tábua (perfuração).", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Inibidor da Bomba de Protões (Omeprazol 4–8 semanas), suspensão de AINEs e erradicação de H. pylori.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Epigastralgia Ritmada", "descricao": "Dor em queimor no epigástrio que pode aliviar ou agravar com a alimentação.", "alarme": false},
+      {"titulo": "Hemorragia ou Perfuração", "descricao": "Melena, vómitos em borra de café ou dor súbita difusa com defesa abdominal.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Endoscopia Digestiva Alta (EDA)", "descricao": "Visualização direta da úlcera, biópsia para excluir neoplasia e teste da urease para H. pylori."}
+    ],
+    "tratamento": [
+      {"classe": "Inibidor da Bomba de Protões", "farmaco": "Omeprazol", "farmacoId": "omeprazol", "nota": "20–40 mg VO em jejum para cicatrização mucosa; associar antibióticos se H. pylori positivo."}
+    ],
+    "sinaisAlarme": ["Hematémese / Melena", "Abdómen em tábua (perfuração)", "Perda de peso inexplicada"]
+  },
+  {
+    "id": "avc-isquemico",
+    "nome": "AVC Isquémico",
+    "nomeCompleto": "Acidente Vascular Cerebral Isquémico",
+    "noPrincipal": "AVC Isquémico Agudo",
+    "sistema": "nervoso",
+    "sistemaLabel": "Sistema Nervoso · Urgência",
+    "subtitulo": "Défice neurológico focal súbito · Janela terapêutica",
+    "icone": "neurology",
+    "urgencia": true,
+    "severidade": "critica",
+    "orgaosRelacionados": ["cerebro"],
+    "resumo": "Interrupção aguda do fluxo sanguíneo cerebral por trombose ou embolia, levando a isquemia e necrose do tecido encefálico.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Oclusão arterial cerebral com zona de núcleo isquémico central e penumbra potencialmente salvável.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sinais FAST", "descricao": "Assimetria facial, perda súbita de força num braço (hemiparesia) e alteração da fala (disartria/afasia).", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Rebaixamento súbito da consciência, anisocoria ou cefaleia em trovoada.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Conduta Urgente", "descricao": "TC crânio imediata para excluir hemorragia; trombólise EV até 4,5h e AAS após exclusão hemorrágica.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Défice Motor ou Sensitivo Súbito", "descricao": "Hemiparesia contralateral, desvio da comissura labial e alteração visual.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "TC de Crânio sem Contraste (Urgente)", "descricao": "Primeiro exame obrigatório para diferenciar AVC isquémico de hemorrágico."}
+    ],
+    "tratamento": [
+      {"classe": "Antiagregante Plaquetário", "farmaco": "Ácido Acetilsalicílico (AAS)", "farmacoId": "acido-acetilsalicilico", "nota": "Prevenção secundária após exclusão de hemorragia intracraniana."}
+    ],
+    "sinaisAlarme": ["Início < 4,5 horas (Código AVC)", "Rebaixamento do nível de consciência", "Disfagia aguda"]
+  },
+  {
+    "id": "meningite-bacteriana",
+    "nome": "Meningite Bacteriana",
+    "nomeCompleto": "Meningite Bacteriana Aguda",
+    "noPrincipal": "Meningite · Emergência Infeciosa SNC",
+    "sistema": "nervoso",
+    "sistemaLabel": "Sistema Nervoso · Urgência",
+    "subtitulo": "Febre, rigidez da nuca e alteração da consciência",
+    "icone": "emergency",
+    "urgencia": true,
+    "severidade": "critica",
+    "orgaosRelacionados": ["cerebro"],
+    "resumo": "Infeção bacteriana aguda das leptomeninges e espaço subaracnoideu (S. pneumoniae, N. meningitidis) com elevada mortalidade se não tratada de imediato.",
+    "ramos": [
+      {"titulo": "Agentes Principais", "descricao": "Streptococcus pneumoniae, Neisseria meningitidis e Listeria monocytogenes (idosos/imunodeprimidos).", "cor": "teal", "icone": "hub"},
+      {"titulo": "Tríade Clássica", "descricao": "Febre alta, rigidez da nuca (sinais de Kernig/Brudzinski) e cefaleia intensa com fotofobia.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Petéquias/púrpura que não desaparecem à digitopressão, convulsões e coma.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Conduta Imediata", "descricao": "Ceftriaxona 2 g IV de 12/12h + Dexametasona IV sem atrasar o antibiótico.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Síndrome Meníngea", "descricao": "Cefaleia holocraniana, vómitos em jato, fotofobia e rigidez da nuca.", "alarme": true},
+      {"titulo": "Púrpura Meningocócica", "descricao": "Lesões petequiais cutâneas de progressão rápida com risco de choque fulminante.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Punção Lombar (Análise do LCR)", "descricao": "LCR turvo, pleocitose neutrofílica, hipoglicorraquia (< 40% glicemia) e hiperproteinorraquia."}
+    ],
+    "tratamento": [
+      {"classe": "Cefalosporina 3ª Geração", "farmaco": "Ceftriaxona IV", "farmacoId": "ceftriaxona", "nota": "2 g IV de 12/12h empiricamente de imediato (associar vancomicina/ampicilina conforme faixa etária)."}
+    ],
+    "sinaisAlarme": ["Petéquias / Púrpura", "Rigidez da nuca + febre", "Convulsões / Coma"]
+  },
+  {
+    "id": "epilepsia",
+    "nome": "Epilepsia & Crise Convulsiva",
+    "nomeCompleto": "Epilepsia e Estado de Mal Epilético",
+    "noPrincipal": "Epilepsia · Descarga Neuronal Anómala",
+    "sistema": "nervoso",
+    "sistemaLabel": "Sistema Nervoso",
+    "subtitulo": "Crises focais e generalizadas · Proteção da via aérea",
+    "icone": "neurology",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["cerebro"],
+    "resumo": "Predisposição cerebral persistente para gerar crises epiléticas recorrentes por descarga elétrica síncrona excessiva.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Desequilíbrio entre excitação glutamatérgica e inibição GABAérgica no córtex cerebral.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Apresentação", "descricao": "Crises tónico-clónicas generalizadas (perda de consciência, fase pós-ictal) ou focais.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Crise > 5 minutos ou crises repetidas sem recuperação da consciência (Estado de Mal Epilético).", "cor": "coral", "icone": "warning"},
+      {"titulo": "Abordagem", "descricao": "Decúbito lateral de segurança, glicemia capilar; benzodiazepina IV/IM se > 5 min + antiepilético de manutenção.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Crise Tónico-Clónica", "descricao": "Contração muscular sustentada seguida de abalos rítmicos, sialorreia e confusão pós-ictal.", "alarme": false},
+      {"titulo": "Estado de Mal Epilético", "descricao": "Emergência neurológica com risco de hipoxia e lesão neuronal se > 5 min.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Eletroencefalograma (EEG) & RM Crânio", "descricao": "Deteção de atividade epileptiforme interictal e exclusão de lesões estruturais."}
+    ],
+    "tratamento": [
+      {"classe": "Suporte e Diagnóstico Diferencial", "farmaco": "Paracetamol", "farmacoId": "paracetamol", "nota": "Controlar febre se desencadeante; na crise ativa > 5 min administrar diazepam/midazolam segundo protocolo."}
+    ],
+    "sinaisAlarme": ["Duração > 5 minutos", "Crises consecutivas sem despertar", "Traumatismo craniano associado"]
+  },
+  {
+    "id": "insuficiencia-renal-aguda",
+    "nome": "Insuficiência Renal Aguda",
+    "nomeCompleto": "Lesão Renal Aguda (LRA / IRA)",
+    "noPrincipal": "LRA · Queda Abrupta da TFG",
+    "sistema": "urinario",
+    "sistemaLabel": "Sistema Urinário",
+    "subtitulo": "Pré-renal, intrínseca e pós-renal · Critérios KDIGO",
+    "icone": "water_drop",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["rins"],
+    "resumo": "Redução abrupta da função renal (horas a dias) com retenção de produtos nitrogenados (ureia, creatinina) e desequilíbrio eletrolítico.",
+    "ramos": [
+      {"titulo": "Classificação", "descricao": "Pré-renal (hipovolemia/hipoperfusão), Intrínseca (necrose tubular, nefrotóxicos/AINEs) e Pós-renal (obstrução).", "cor": "teal", "icone": "hub"},
+      {"titulo": "Manifestações", "descricao": "Oligúria (< 0,5 mL/kg/h), edema periférico, náuseas, fadiga e hipertensão.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Hipercaliemia grave (ondas T apiculadas), acidose refratária, edema pulmonar e uremia (indicações de diálise).", "cor": "coral", "icone": "warning"},
+      {"titulo": "Conduta", "descricao": "Corrigir volemia, suspender nefrotóxicos (AINEs, contraste), desobstruir via urinária e gerir K⁺/sobrecarga.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Oligúria e Sobrecarga Hídrica", "descricao": "Diminuição marcada do volume urinário, edemas e dispneia se congestão.", "alarme": false},
+      {"titulo": "Hipercaliemia com Alteração ECG", "descricao": "Risco imediato de arritmia ventricular fatal (proteger miocárdio com gluconato de cálcio).", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Critérios KDIGO", "descricao": "Aumento da creatinina ≥ 0,3 mg/dL em 48h, ≥ 1,5x valor basal em 7 dias, ou diurese < 0,5 mL/kg/h por ≥ 6h."}
+    ],
+    "tratamento": [
+      {"classe": "Diurético de Ansa (se sobrecarga)", "farmaco": "Furosemida", "farmacoId": "furosemida", "nota": "Apenas em hipervolemia/edema pulmonar; nunca usar na hipovolemia pré-renal."}
+    ],
+    "sinaisAlarme": ["K⁺ > 6,5 mEq/L ou ECG alterado", "Edema pulmonar refratário", "Acidose metabólica grave", "Encefalopatia urémica"]
+  },
+  {
+    "id": "litiase-renal",
+    "nome": "Litíase Renal",
+    "nomeCompleto": "Litíase Renal (Cólica Nefrética)",
+    "noPrincipal": "Litíase · Obstrução Ureteral",
+    "sistema": "urinario",
+    "sistemaLabel": "Sistema Urinário",
+    "subtitulo": "Dor lombar intensa em cólica · Hidratação e analgesia",
+    "icone": "water_drop",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["rins"],
+    "resumo": "Formação de cálculos minerais (maioritariamente oxalato de cálcio) no trato urinário, provocando dor aguda intensa ao migrar pelo ureter.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Supersaturação urinária por baixa ingestão hídrica, levando à cristalização e obstrução ureteral.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Dor lombar unilateral súbita em cólica irradiando para virilha/genitais, hematúria e náuseas.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Febre/calafrios (pielonefrite obstrutiva — emergência urológica!), anúria ou rim único.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "AINE (Ibuprofeno) para analgesia de 1ª linha + Tansulosina em cálculos distais (< 10 mm).", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Cólica Nefrética Típica", "descricao": "Dor excruciante sem posição antálgica, acompanhada de agitação e disúria.", "alarme": false},
+      {"titulo": "Cálculo Obstrutivo + Febre", "descricao": "Risco elevado de urossépsis; requer drenagem urgente (cateter duplo J / nefrostomia).", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "TC Abdominopélvica sem Contraste", "descricao": "Padrão-ouro para localização, tamanho e densidade do cálculo (ecografia preferida na gravidez)."}
+    ],
+    "tratamento": [
+      {"classe": "AINE · Analgesia 1ª Linha", "farmaco": "Ibuprofeno", "farmacoId": "ibuprofeno", "nota": "Reduz dor e edema ureteral (evitar se insuficiência renal aguda)."},
+      {"classe": "Terapêutica Expulsiva", "farmaco": "Tansulosina", "farmacoId": "tansulosina", "nota": "0,4 mg/dia facilita expulsão de cálculos ureterais distais entre 5 e 10 mm."}
+    ],
+    "sinaisAlarme": ["Febre associada (urossépsis)", "Anúria / Rim único", "Dor refratária a analgesia IV"]
+  },
+  {
+    "id": "pielonefrite-aguda",
+    "nome": "Pielonefrite Aguda",
+    "nomeCompleto": "Pielonefrite Aguda (ITU Alta)",
+    "noPrincipal": "Pielonefrite · Infeção do Parênquima Renal",
+    "sistema": "urinario",
+    "sistemaLabel": "Sistema Urinário",
+    "subtitulo": "Febre alta, dor lombar (Giordano+) e disúria",
+    "icone": "water_drop",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["rins"],
+    "resumo": "Infeção bacteriana ascendente do trato urinário superior atingindo a pelve e o parênquima renal (E. coli em > 80% dos casos).",
+    "ramos": [
+      {"titulo": "Etiologia", "descricao": "Escherichia coli uropatogénica (> 80%), Klebsiella pneumoniae e Proteus mirabilis.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Febre alta com calafrios, dor no flanco (sinal de Giordano positivo), disúria e polaquiúria.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Hipotensão, taquicardia, vómitos incoercíveis, gravidez ou obstrução urinária.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Ciprofloxacina VO (ambulatório) ou Ceftriaxona IV se critérios de internamento.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Tríade de ITU Alta", "descricao": "Febre > 38,5°C, dor lombar unilateral à punho-percussão e sintomas miccionais.", "alarme": false},
+      {"titulo": "Progressão para Urossépsis", "descricao": "Taquipneia, hipotensão ou confusão exigem antibiótico IV imediato.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Urina Tipo II & Urocultura", "descricao": "Leucocitúria, nitritos positivos e urocultura obrigatória antes do antibiótico para guiar sensibilidade."}
+    ],
+    "tratamento": [
+      {"classe": "Fluoroquinolona VO", "farmaco": "Ciprofloxacina", "farmacoId": "ciprofloxacina", "nota": "500 mg VO de 12/12h por 7 dias em casos não complicados sem gravidez."},
+      {"classe": "Cefalosporina 3ª Geração IV", "farmaco": "Ceftriaxona IV", "farmacoId": "ceftriaxona", "nota": "1–2 g IV/dia em grávidas, vómitos ou sinais de gravidade."}
+    ],
+    "sinaisAlarme": ["Sinais de sépsis", "Gravidez", "Vómitos impedindo via oral", "Obstrução urinária"]
+  },
+  {
+    "id": "diabetes-mellitus-2",
+    "nome": "Diabetes Mellitus Tipo 2",
+    "nomeCompleto": "Diabetes Mellitus Tipo 2",
+    "noPrincipal": "DM2 · Resistência à Insulina",
+    "sistema": "endocrino",
+    "sistemaLabel": "Sistema Endócrino",
+    "subtitulo": "Hiperglicemia crónica · Prevenção micro/macrovascular",
+    "icone": "biotech",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["pancreas", "rins", "coracao"],
+    "resumo": "Doença metabólica crónica caracterizada por resistência periférica à insulina e disfunção progressiva das células beta pancreáticas.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Resistência insulínica no músculo/fígado associada a secreção insuficiente de insulina pancreática.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Poliúria, polidipsia, visão turva, fadiga e infeções fúngicas recorrentes (muitas vezes assintomática).", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Complicações Crónicas", "descricao": "Nefropatia, retinopatia, neuropatia periférica (pé diabético) e doença cardiovascular.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento 1ª Linha", "descricao": "Mudanças de estilo de vida + Metformina VO (associar iSGLT2/GLP-1 conforme risco cardiorrenal).", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Síndrome Hiperglicémica", "descricao": "Sede intensa, aumento do volume urinário e cansaço persistente.", "alarme": false},
+      {"titulo": "Descompensação Aguda", "descricao": "Desidratação grave, respiração acidótica ou alteração do estado de consciência.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Critérios Laboratoriais", "descricao": "Glicemia jejum ≥ 126 mg/dL, HbA1c ≥ 6,5% ou glicemia 2h pós-PTGO ≥ 200 mg/dL (confirmados em 2 ocasiões)."}
+    ],
+    "tratamento": [
+      {"classe": "Biguanida · 1ª Linha", "farmaco": "Metformina", "farmacoId": "metformina", "nota": "500 a 2000 mg/dia às refeições; segura, eficaz e sem hipoglicemia isolada."}
+    ],
+    "sinaisAlarme": ["Glicemia > 300 mg/dL + vómitos", "Respiração de Kussmaul", "Úlcera infetada no pé"]
+  },
+  {
+    "id": "cetoacidose-diabetica",
+    "nome": "Cetoacidose Diabética",
+    "nomeCompleto": "Cetoacidose Diabética (CAD)",
+    "noPrincipal": "CAD · Emergência Endócrina",
+    "sistema": "endocrino",
+    "sistemaLabel": "Endócrino · Urgência",
+    "subtitulo": "Hiperglicemia, cetonemia e acidose metabólica",
+    "icone": "emergency",
+    "urgencia": true,
+    "severidade": "critica",
+    "orgaosRelacionados": ["pancreas"],
+    "resumo": "Complicação metabólica aguda por défice absoluto ou relativo de insulina, levando a hiperglicemia, cetogénese intensa e acidose com anion gap elevado.",
+    "ramos": [
+      {"titulo": "Tríade Diagnóstica", "descricao": "Glicemia > 250 mg/dL, pH < 7,30 / HCO₃⁻ < 18 mEq/L e cetonemia ou cetonúria positiva.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Quadro Clínico", "descricao": "Náuseas, vómitos, dor abdominal, desidratação severa, hálito cetónico e respiração de Kussmaul.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Hipocaliemia (K⁺ < 3,3 mEq/L antes da insulina), coma e edema cerebral (crianças).", "cor": "coral", "icone": "warning"},
+      {"titulo": "Pilares do Tratamento", "descricao": "1º Hidratação vigorosa (NaCl 0,9%), 2º Reposição de Potássio (K⁺), 3º Insulina Regular IV 0,1 U/kg/h.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Respiração de Kussmaul e Desidratação", "descricao": "Respiração profunda e rápida compensatória da acidose metabólica.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Gasimetria Arterial + Cetonemia + Ionograma", "descricao": "Confirma acidose metabólica com anion gap elevado e avalia K⁺ antes de iniciar insulina."}
+    ],
+    "tratamento": [
+      {"classe": "Insulinoterapia IV", "farmaco": "Insulina Regular IV/SC", "farmacoId": "insulina-regular", "nota": "Iniciar 0,1 U/kg/h apenas após expansão volémica e se K⁺ ≥ 3,3 mEq/L."}
+    ],
+    "sinaisAlarme": ["pH < 7,0", "K⁺ < 3,3 mEq/L", "Coma / Alteração neurológica"]
+  },
+  {
+    "id": "hipotiroidismo",
+    "nome": "Hipotiroidismo",
+    "nomeCompleto": "Hipotiroidismo Primário",
+    "noPrincipal": "Hipotiroidismo · Défice de T3/T4",
+    "sistema": "endocrino",
+    "sistemaLabel": "Sistema Endócrino",
+    "subtitulo": "TSH elevada, T4 livre baixo · Reposição hormonal",
+    "icone": "biotech",
+    "urgencia": false,
+    "severidade": "leve",
+    "orgaosRelacionados": ["pancreas"],
+    "resumo": "Síndrome clínica resultante da produção deficiente de hormonas tiroideias (principalmente por tiroidite autoimune de Hashimoto).",
+    "ramos": [
+      {"titulo": "Etiologia Principal", "descricao": "Tiroidite de Hashimoto (anti-TPO+), deficiência de iodo ou pós-cirurgia/radioiodo.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Fadiga, intolerância ao frio, ganho ponderal ligeiro, pele seca, obstipação e bradicardia.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Coma mixedematoso: hipotermia grave, hipoventilação, bradicardia extrema e hiponatremia.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Levotiroxina (T4) oral diária em jejum, reavaliando TSH após 6–8 semanas.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Lentificação Metabólica", "descricao": "Sonolência, queda de cabelo, voz rouca e edema periorbitário.", "alarme": false},
+      {"titulo": "Coma Mixedematoso", "descricao": "Emergência endócrina rara desencadeada por infeção ou frio intenso.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "TSH e T4 Livre", "descricao": "TSH elevada com T4 livre reduzido confirma hipotiroidismo primário."}
+    ],
+    "tratamento": [
+      {"classe": "Reposição Hormonal", "farmaco": "Levotiroxina (T4)", "farmacoId": "levotiroxina", "nota": "Tomar em jejum 30–60 min antes do pequeno-almoço, longe de ferro ou cálcio."}
+    ],
+    "sinaisAlarme": ["Hipotermia < 35°C", "Bradicardia severa", "Alteração do estado mental"]
+  },
+  {
+    "id": "osteoporose",
+    "nome": "Osteoporose",
+    "nomeCompleto": "Osteoporose & Fraturas de Fragilidade",
+    "noPrincipal": "Osteoporose · Baixa Massa Óssea",
+    "sistema": "esqueletico",
+    "sistemaLabel": "Sistema Musculoesquelético",
+    "subtitulo": "T-score ≤ -2,5 · Prevenção de fratura da anca/vértebra",
+    "icone": "accessibility",
+    "urgencia": false,
+    "severidade": "leve",
+    "orgaosRelacionados": ["esqueleto"],
+    "resumo": "Doença esquelética sistémica caracterizada por diminuição da densidade mineral óssea e deterioração microarquitetural, aumentando o risco de fraturas.",
+    "ramos": [
+      {"titulo": "Fatores de Risco", "descricao": "Pós-menopausa (défice estrogénico), idade avançada, corticoterapia prolongada, sedentarismo e baixo cálcio/Vit D.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Apresentação", "descricao": "Silenciosa até ocorrer fratura de fragilidade (colo do fémur, vértebra, punho distal) ou perda de estatura.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Dor dorsal súbita após mínimo esforço (fratura vertebral) ou incapacidade de marcha após queda.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Abordagem", "descricao": "Cálcio + Vitamina D, exercício de impacto/força, prevenção de quedas e bifosfonatos (alendronato).", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Evolução Assintomática", "descricao": "Cifose dorsal progressiva e dor lombar crónica após microfraturas vertebrais.", "alarme": false}
+    ],
+    "diagnostico": [
+      {"titulo": "Densitometria Óssea (DEXA)", "descricao": "T-score ≤ -2,5 DP na coluna lombar ou colo do fémur confirma osteoporose."}
+    ],
+    "tratamento": [
+      {"classe": "Analgesia em Fratura Aguda", "farmaco": "Paracetamol", "farmacoId": "paracetamol", "nota": "Controlo álgico inicial associado a suplementação de Cálcio/Vitamina D e bifosfonato oral."}
+    ],
+    "sinaisAlarme": ["Fratura da anca (imobilidade)", "Défice neurológico por compressão medular"]
+  },
+  {
+    "id": "artrite-reumatoide",
+    "nome": "Artrite Reumatoide",
+    "nomeCompleto": "Artrite Reumatoide",
+    "noPrincipal": "AR · Poliartrite Simétrica Autoimune",
+    "sistema": "esqueletico",
+    "sistemaLabel": "Sistema Musculoesquelético",
+    "subtitulo": "Rigidez matinal > 1h · Pequenas articulações",
+    "icone": "accessibility",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["esqueleto"],
+    "resumo": "Doença inflamatória autoimune crónica que afeta predominantemente a membrana sinovial das pequenas articulações das mãos e pés de forma simétrica.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Sinovite autoimune com formação de pannus invasivo que erode cartilagem e osso subcondral.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Quadro Clínico", "descricao": "Dor e edema simétrico de MCF/IFP/punhos com rigidez matinal > 60 minutos.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Subluxação atlanto-axial (mielopatia cervical), vasculite ou monoartrite séptica sobreposta.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "DMARD precoce (Metotrexato 1ª linha) + ponte curta com AINE (Ibuprofeno) ou corticoide.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Poliartrite Simétrica de Mãos", "descricao": "Rigidez matinal prolongada que melhora com o movimento; poupa habitualmente IFD.", "alarme": false}
+    ],
+    "diagnostico": [
+      {"titulo": "Fator Reumatoide & Anti-CCP", "descricao": "Anti-CCP tem alta especificidade; VS/PCR elevadas e ecografia/radiografia para erosões."}
+    ],
+    "tratamento": [
+      {"classe": "AINE · Controlo Sintomático", "farmaco": "Ibuprofeno", "farmacoId": "ibuprofeno", "nota": "Alívio da dor e inflamação enquanto se inicia DMARD modificador de doença (Metotrexato)."}
+    ],
+    "sinaisAlarme": ["Articulação única muito quente/febre (excluir artrite séptica)", "Dormência nos membros (subluxação cervical)"]
+  },
+  {
+    "id": "pre-eclampsia",
+    "nome": "Pré-eclâmpsia",
+    "nomeCompleto": "Pré-eclâmpsia & Eclâmpsia",
+    "noPrincipal": "Pré-eclâmpsia · HTA Gestacional > 20 sem",
+    "sistema": "reprodutor",
+    "sistemaLabel": "Reprodutor Feminino · Urgência",
+    "subtitulo": "PA ≥ 140/90 após 20 semanas + lesão de órgão-alvo",
+    "icone": "female",
+    "urgencia": true,
+    "severidade": "critica",
+    "orgaosRelacionados": ["utero_ovarios", "coracao", "rins"],
+    "resumo": "Distúrbio hipertensivo multissistémico da gravidez após as 20 semanas de gestação por placentação anómala e disfunção endotelial.",
+    "ramos": [
+      {"titulo": "Critérios", "descricao": "PA ≥ 140/90 mmHg após 20 semanas + proteinúria (≥ 300 mg/24h) ou disfunção materna/placentária.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas de Iminência", "descricao": "Cefaleia frontal refratária, escotomas/visão turva e dor epigástrica em barra (hipocôndrio direito).", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "PA ≥ 160/110 mmHg, convulsões (eclâmpsia), síndrome HELLP (hemólise, transaminases ↑, plaquetas < 100k).", "cor": "coral", "icone": "warning"},
+      {"titulo": "Conduta Urgente", "descricao": "Sulfato de Magnésio IV para profilaxia de eclâmpsia + anti-hipertensor seguro (nifedipina/labetalol) + planeamento do parto.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Iminência de Eclâmpsia", "descricao": "Cefaleia intensa, alterações visuais (fotopsias) e dor epigástrica exigem sulfato de magnésio imediato.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "PA + Relação Proteína/Creatinina + Perfil HELLP", "descricao": "Hemograma (plaquetas), transaminases (AST/ALT), creatinina e avaliação de bem-estar fetal."}
+    ],
+    "tratamento": [
+      {"classe": "Anticonvulsivante Obstétrico", "farmaco": "Sulfato de Magnésio IV", "farmacoId": "sulfato-magnesio", "nota": "Esquema Zuspan (4 g ataque + 1 g/h manutenção); nunca usar IECA (Enalapril) na gravidez."}
+    ],
+    "sinaisAlarme": ["PA ≥ 160/110 mmHg", "Escotomas / Cefaleia refratária", "Dor epigástrica (HELLP)", "Convulsões"]
+  },
+  {
+    "id": "endometriose",
+    "nome": "Endometriose",
+    "nomeCompleto": "Endometriose Pélvica",
+    "noPrincipal": "Endometriose · Tecido Endometrial Ectópico",
+    "sistema": "reprodutor",
+    "sistemaLabel": "Reprodutor Feminino",
+    "subtitulo": "Dismenorreia progressiva, dor pélvica e infertilidade",
+    "icone": "female",
+    "urgencia": false,
+    "severidade": "leve",
+    "orgaosRelacionados": ["utero_ovarios"],
+    "resumo": "Presença de glândulas e estroma endometrial fora da cavidade uterina, gerando inflamação crónica dependente de estrogénios.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Implantes ectópicos nos ovários (endometriomas) e peritoneu respondem ao ciclo menstrual com inflamação e aderências.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Dismenorreia intensa progressiva, dispareunia profunda, dor pélvica crónica e dificuldade em engravidar.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Dor pélvica súbita aguda (rotura/torção de endometrioma) ou obstrução intestinal/ureteral.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Analgesia (Ibuprofeno), supressão hormonal (progestagénio/ACO contínuo) ou laparoscopia se refratária.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Dismenorreia Secundária Progressiva", "descricao": "Cólica menstrual incapacitante que agrava ao longo dos anos, associada a dor pélvica.", "alarme": false}
+    ],
+    "diagnostico": [
+      {"titulo": "Ecografia Transvaginal com Preparo / RM Pélvica", "descricao": "Identificação de endometriomas ováricos e focos de endometriose profunda."}
+    ],
+    "tratamento": [
+      {"classe": "AINE · Controlo da Dor", "farmaco": "Ibuprofeno", "farmacoId": "ibuprofeno", "nota": "400–600 mg VO nas crises de dismenorreia, associado a terapêutica hormonal supressiva."}
+    ],
+    "sinaisAlarme": ["Dor pélvica súbita intensa (torção anexial)", "Hematúria ou retorragia catamenial"]
+  },
+  {
+    "id": "hiperplasia-benigna-prostata",
+    "nome": "Hiperplasia Benigna da Próstata",
+    "nomeCompleto": "Hiperplasia Benigna da Próstata (HBP)",
+    "noPrincipal": "HBP · Obstrução Infravesical",
+    "sistema": "reprodutor",
+    "sistemaLabel": "Reprodutor Masculino",
+    "subtitulo": "Jato fraco, noctúria e esvaziamento incompleto",
+    "icone": "male",
+    "urgencia": false,
+    "severidade": "leve",
+    "orgaosRelacionados": ["prostata", "rins"],
+    "resumo": "Proliferação benigna não maligna da zona de transição prostática em homens > 50 anos, comprimindo a uretra prostática.",
+    "ramos": [
+      {"titulo": "Fisiopatologia", "descricao": "Estimulação androgénica (DHT via 5-alfa-redutase) aumenta o volume prostático e o tónus alfa-adrenérgico.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas (LUTS)", "descricao": "Jato urinário fraco, hesitação inicial, gotejamento pós-miccional e noctúria.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Retenção urinária aguda (globo vesical doloroso), hematúria macroscópica ou hidronefrose/IRA.", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Alfa-1 bloqueador (Tansulosina 0,4 mg/dia) para alívio rápido; associar finasterida se próstata > 40 g.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Sintomas Obstrutivos e Irritativos", "descricao": "Esforço para iniciar a micção e necessidade frequente de urinar durante a noite.", "alarme": false},
+      {"titulo": "Retenção Urinária Aguda", "descricao": "Incapacidade súbita de urinar com dor suprapúbica (requer algaliação).", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Toque Retal + IPSS + PSA & Ecografia", "descricao": "Próstata aumentada, fibroelástica e simétrica; PSA e creatinina para excluir neoplasia ou lesão renal."}
+    ],
+    "tratamento": [
+      {"classe": "Alfa-1 Bloqueador Seletivo", "farmaco": "Tansulosina", "farmacoId": "tansulosina", "nota": "0,4 mg VO 1x/dia após refeição melhora o fluxo urinário em poucos dias."}
+    ],
+    "sinaisAlarme": ["Retenção urinária aguda", "Hematúria persistente", "Elevação da creatinina (hidronefrose)"]
+  },
+  {
+    "id": "prostatite-aguda",
+    "nome": "Prostatite Bacteriana Aguda",
+    "nomeCompleto": "Prostatite Bacteriana Aguda",
+    "noPrincipal": "Prostatite Aguda · Infeção Prostática",
+    "sistema": "reprodutor",
+    "sistemaLabel": "Reprodutor Masculino",
+    "subtitulo": "Febre alta, dor perineal e disúria aguda",
+    "icone": "male",
+    "urgencia": false,
+    "severidade": "moderada",
+    "orgaosRelacionados": ["prostata"],
+    "resumo": "Infeção bacteriana aguda da glândula prostática (E. coli e enterobactérias) exigindo antibioticoterapia com boa penetração prostática.",
+    "ramos": [
+      {"titulo": "Etiologia", "descricao": "Bacilos Gram-negativos (E. coli, Klebsiella, Proteus) ou agentes de IST em jovens.", "cor": "teal", "icone": "hub"},
+      {"titulo": "Sintomas Clássicos", "descricao": "Febre alta com calafrios, dor perineal/lombar baixa, disúria intensa e urgência miccional.", "cor": "amber", "icone": "thermostat"},
+      {"titulo": "Sinais de Alarme", "descricao": "Retenção urinária aguda, sépsis ou abcesso prostático (NUNCA fazer massagem prostática!).", "cor": "coral", "icone": "warning"},
+      {"titulo": "Tratamento", "descricao": "Ciprofloxacina 500 mg VO 12/12h (14–28 dias) ou Ceftriaxona IV se quadro séptico.", "cor": "indigo", "icone": "medication"}
+    ],
+    "sintomas": [
+      {"titulo": "Síndrome Febril + Dor Perineal", "descricao": "Próstata edemaciada, quente e muito dolorosa ao toque retal suave.", "alarme": false},
+      {"titulo": "Risco de Bacteriemia", "descricao": "Evitar massagem prostática vigorosa e algaliação traumática pelo risco de sépsis.", "alarme": true}
+    ],
+    "diagnostico": [
+      {"titulo": "Urina Tipo II & Urocultura", "descricao": "Piúria e bacteriúria; hemoculturas se febre alta ou sinais sistémicos."}
+    ],
+    "tratamento": [
+      {"classe": "Fluoroquinolona VO", "farmaco": "Ciprofloxacina", "farmacoId": "ciprofloxacina", "nota": "Excelente penetração no tecido prostático (500 mg 12/12h durante 2 a 4 semanas)."}
+    ],
+    "sinaisAlarme": ["Hipotensão / Sépsis", "Retenção urinária aguda", "Falha de resposta após 48h (abcesso)"]
   }
 ]

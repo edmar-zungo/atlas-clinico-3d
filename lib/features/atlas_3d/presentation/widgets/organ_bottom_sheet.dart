@@ -6,6 +6,7 @@ import '../../../../core/providers/clinical_providers.dart';
 import '../../../../core/utils/clinical_icons.dart';
 import '../../../mind_maps/domain/disease_model.dart';
 import '../../domain/organ_model.dart';
+import 'organ_3d_inspector_sheet.dart';
 
 /// Ecrã 2: Bottom Sheet modal do órgão selecionado.
 /// Aberto com `useRootNavigator: true` para ficar sempre acima da barra de navegação
@@ -172,7 +173,7 @@ class OrganBottomSheet extends ConsumerWidget {
                       const SizedBox(height: 16),
                     ],
 
-                    // Real Dynamic Stats Row (sem badge Offline nem números mockados)
+                    // Real Dynamic Stats Row + Botão Inspecionar 3D 360°
                     Row(
                       children: [
                         Expanded(
@@ -184,7 +185,7 @@ class OrganBottomSheet extends ConsumerWidget {
                                 : '${relatedDiseases.length} Doenças',
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: _StatPill(
                             icon: Icons.medication_rounded,
@@ -195,6 +196,33 @@ class OrganBottomSheet extends ConsumerWidget {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        Organ3DInspectorSheet.show(
+                          context,
+                          organ: organ,
+                          onOpenMaps: () =>
+                              OrganBottomSheet.show(context, organ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.onPrimaryContainer,
+                        side: const BorderSide(color: AppColors.primary),
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      icon: const Icon(Icons.threed_rotation_rounded, size: 18),
+                      label: Text(
+                        'Inspecionar ${organ.nome} em 3D (360°)',
+                        style: textTheme.labelMedium?.copyWith(
+                          color: AppColors.onPrimaryContainer,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 20),
 

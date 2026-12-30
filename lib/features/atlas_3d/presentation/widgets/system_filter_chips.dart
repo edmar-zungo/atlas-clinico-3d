@@ -7,7 +7,7 @@ class SystemFilterOption {
   final String label;
 }
 
-/// Chips deslizáveis de filtro por sistema anatómico no topo do Atlas 3D.
+/// Chips deslizáveis de filtro para os 9 sistemas completos do corpo humano.
 class SystemFilterChips extends StatelessWidget {
   const SystemFilterChips({
     super.key,
@@ -24,12 +24,17 @@ class SystemFilterChips extends StatelessWidget {
     SystemFilterOption(id: 'respiratorio', label: 'Respiratório'),
     SystemFilterOption(id: 'digestivo', label: 'Digestivo'),
     SystemFilterOption(id: 'nervoso', label: 'Nervoso'),
+    SystemFilterOption(id: 'urinario', label: 'Urinário'),
+    SystemFilterOption(id: 'endocrino', label: 'Endócrino'),
+    SystemFilterOption(id: 'esqueletico', label: 'Musculoesquelético'),
+    SystemFilterOption(id: 'reprodutor', label: 'Reprodutor'),
+    SystemFilterOption(id: 'imunitario', label: 'Imunitário'),
   ];
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 36,
+      height: 34,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: options.length,
@@ -46,12 +51,12 @@ class SystemFilterChips extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 120),
                 curve: Curves.easeOut,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: isActive
                       ? AppColors.primary
-                      : AppColors.surfaceContainerLow.withValues(alpha: 0.85),
+                      : AppColors.surfaceContainerLow.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(9999),
                   border: isActive
                       ? null
