@@ -8,10 +8,10 @@
     "icone": "cardiology",
     "resumo": "Órgão muscular central responsável pelo bombeamento sanguíneo na circulação sistémica e pulmonar.",
     "hotspot": {
-      "x": 0.53,
-      "y": 0.41,
+      "x": 0.553,
+      "y": 0.589,
       "model": "cardiovascular.glb",
-      "position": "0.02m 1.26m 0.09m",
+      "position": "0.03m 1.29m 0.07m",
       "normal": "0m 0m 1m"
     },
     "totalDoencas": 8,
@@ -31,10 +31,10 @@
     "icone": "pulmonology",
     "resumo": "Órgãos pareados onde ocorre a hematose alveolar (troca de oxigénio e dióxido de carbono).",
     "hotspot": {
-      "x": 0.40,
-      "y": 0.37,
+      "x": 0.34,
+      "y": 0.574,
       "model": "respiratorio.glb",
-      "position": "-0.08m 1.30m 0.09m",
+      "position": "-0.05m 1.30m 0.06m",
       "normal": "0m 0m 1m"
     },
     "totalDoencas": 7,
@@ -54,9 +54,9 @@
     "resumo": "Maior glândula do corpo humano; desempenha funções metabólicas, de destoxificação e ciclo pré-eritrocitário na malária.",
     "hotspot": {
       "x": 0.43,
-      "y": 0.52,
+      "y": 0.727,
       "model": "digestivo.glb",
-      "position": "-0.04m 1.18m 0.08m",
+      "position": "-0.045m 1.175m 0.06m",
       "normal": "0m 0m 1m"
     },
     "totalDoencas": 5,
@@ -75,10 +75,10 @@
     "icone": "neurology",
     "resumo": "Centro integrador do sistema nervoso central responsável pela cognição, motricidade, sensibilidade e homeostase.",
     "hotspot": {
-      "x": 0.49,
-      "y": 0.19,
+      "x": 0.5,
+      "y": 0.124,
       "model": "nervoso.glb",
-      "position": "0.00m 1.63m 0.09m",
+      "position": "0m 1.64m 0.06m",
       "normal": "0m 0m 1m"
     },
     "totalDoencas": 6,

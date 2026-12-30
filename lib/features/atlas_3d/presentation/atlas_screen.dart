@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,27 +20,70 @@ class AtlasScreen extends ConsumerStatefulWidget {
   ConsumerState<AtlasScreen> createState() => _AtlasScreenState();
 }
 
-class _AtlasScreenState extends ConsumerState<AtlasScreen> {
+class _AtlasScreenState extends ConsumerState<AtlasScreen>
+    with SingleTickerProviderStateMixin {
   final TransformationController _transformController =
       TransformationController();
+  late final AnimationController _resetAnim = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 320),
+  );
+  VoidCallback? _resetListener;
   int _resetVersion = 0;
+
+  // Feedback visual dos botões (toast dentro do ecrã, sempre visível)
+  Timer? _toastTimer;
+  bool _toastVisible = false;
+  String _toastMessage = '';
+  IconData _toastIcon = Icons.check_circle_rounded;
 
   @override
   void dispose() {
+    _toastTimer?.cancel();
+    _resetAnim.dispose();
     _transformController.dispose();
     super.dispose();
   }
 
-  void _reset3DView() {
-    _transformController.value = Matrix4.identity();
-    setState(() => _resetVersion++);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Vista anatómica 3D reposta'),
-        duration: Duration(milliseconds: 1200),
-        behavior: SnackBarBehavior.floating,
-      ),
+  void _showToast(String message, IconData icon) {
+    _toastTimer?.cancel();
+    setState(() {
+      _toastMessage = message;
+      _toastIcon = icon;
+      _toastVisible = true;
+    });
+    _toastTimer = Timer(const Duration(milliseconds: 1800), () {
+      if (mounted) setState(() => _toastVisible = false);
+    });
+  }
+
+  void _animateTransformToIdentity() {
+    if (_resetListener != null) {
+      _resetAnim.removeListener(_resetListener!);
+    }
+    final tween = Matrix4Tween(
+      begin: _transformController.value.clone(),
+      end: Matrix4.identity(),
     );
+    final curve = CurvedAnimation(
+      parent: _resetAnim,
+      curve: Curves.easeOutCubic,
+    );
+    _resetListener = () {
+      _transformController.value = tween.evaluate(curve);
+    };
+    _resetAnim.addListener(_resetListener!);
+    _resetAnim.forward(from: 0);
+  }
+
+  /// Repõe TUDO: câmara/zoom, sistema, órgão selecionado e rótulos.
+  void _resetView() {
+    _animateTransformToIdentity();
+    ref.read(selectedSystemFilterProvider.notifier).state = 'todos';
+    ref.read(selectedOrganIdProvider.notifier).state = 'coracao';
+    ref.read(showAllLabelsProvider.notifier).state = false;
+    setState(() => _resetVersion++);
+    _showToast('Vista reposta', Icons.restart_alt_rounded);
   }
 
   @override
@@ -143,24 +188,38 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                         : Icons.image_rounded,
                     tooltip: useReal3D ? 'Modo 3D (.glb)' : 'Vista HD (2.5D)',
                     isActive: useReal3D,
-                    onTap: () => ref
-                        .read(interactive3DModeProvider.notifier)
-                        .state = !useReal3D,
+                    onTap: () {
+                      ref.read(interactive3DModeProvider.notifier).state =
+                          !useReal3D;
+                      _showToast(
+                        useReal3D ? 'Vista HD 2.5D' : 'Modelo 3D interativo',
+                        useReal3D
+                            ? Icons.image_rounded
+                            : Icons.view_in_ar_rounded,
+                      );
+                    },
                   ),
                   const SizedBox(height: 8),
                   _FloatingControlButton(
                     icon: Icons.layers_rounded,
                     tooltip: 'Rótulos anatómicos',
                     isActive: showAllLabels,
-                    onTap: () => ref
-                        .read(showAllLabelsProvider.notifier)
-                        .state = !showAllLabels,
+                    onTap: () {
+                      ref.read(showAllLabelsProvider.notifier).state =
+                          !showAllLabels;
+                      _showToast(
+                        showAllLabels
+                            ? 'Rótulos ocultos'
+                            : 'Rótulos de todos os órgãos visíveis',
+                        Icons.layers_rounded,
+                      );
+                    },
                   ),
                   const SizedBox(height: 8),
                   _FloatingControlButton(
                     icon: Icons.threed_rotation_rounded,
                     tooltip: 'Resetar câmara 3D',
-                    onTap: _reset3DView,
+                    onTap: _resetView,
                   ),
                   const SizedBox(height: 8),
                   _FloatingControlButton(
@@ -169,11 +228,60 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                         : Icons.bookmark_border_rounded,
                     tooltip: 'Guardar órgão',
                     isActive: isOrganFavorite,
-                    onTap: () => ref
-                        .read(studyStateProvider.notifier)
-                        .toggleFavoriteOrgan(selectedOrgan.id),
+                    onTap: () {
+                      ref
+                          .read(studyStateProvider.notifier)
+                          .toggleFavoriteOrgan(selectedOrgan.id);
+                      _showToast(
+                        isOrganFavorite
+                            ? '${selectedOrgan.nome} removido dos guardados'
+                            : '${selectedOrgan.nome} guardado (ver em Revisão)',
+                        isOrganFavorite
+                            ? Icons.bookmark_remove_rounded
+                            : Icons.bookmark_added_rounded,
+                      );
+                    },
                   ),
                 ],
+              ),
+            ),
+          ),
+
+          // Toast de feedback dos botões (acima do cartão do órgão)
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 124,
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: _toastVisible ? 1 : 0,
+                duration: const Duration(milliseconds: 160),
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(9999),
+                      border: Border.all(color: AppColors.primary),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(_toastIcon, size: 16, color: AppColors.primary),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            _toastMessage,
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

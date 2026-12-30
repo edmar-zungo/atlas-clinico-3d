@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
@@ -180,7 +182,9 @@ class _BodyViewer3DState extends State<BodyViewer3D>
           ),
           // Chave estável apenas por modelo/reset para NUNCA recriar o WebView ao tocar num órgão
           ModelViewer(
-            key: ValueKey('glb_${modelSrc}_${widget.resetVersion}'),
+            key: ValueKey(
+              'glb_${modelSrc}_${widget.resetVersion}_${widget.showLabels}',
+            ),
             src: modelSrc,
             alt: 'Modelo anatómico humano 3D Z-Anatomy (CC BY-SA 4.0)',
             backgroundColor: AppColors.surface,
@@ -218,12 +222,12 @@ class _BodyViewer3DState extends State<BodyViewer3D>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    AppColors.surface.withValues(alpha: 0.72),
+                    AppColors.surface.withValues(alpha: 0.55),
                     Colors.transparent,
                     Colors.transparent,
-                    AppColors.surface.withValues(alpha: 0.85),
+                    AppColors.surface.withValues(alpha: 0.7),
                   ],
-                  stops: const [0.0, 0.18, 0.78, 1.0],
+                  stops: const [0.0, 0.12, 0.85, 1.0],
                 ),
               ),
             ),
@@ -240,6 +244,16 @@ class _BodyViewer3DState extends State<BodyViewer3D>
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final height = constraints.maxHeight;
+
+        // Retângulo real ocupado pela imagem (BoxFit.contain) — os hotspots
+        // são frações DA IMAGEM, não do ecrã, para caírem sobre o órgão certo.
+        const imgW0 = 768.0;
+        const imgH0 = 1376.0;
+        final scale = math.min(width / imgW0, height / imgH0);
+        final imgW = imgW0 * scale;
+        final imgH = imgH0 * scale;
+        final offX = (width - imgW) / 2;
+        final offY = (height - imgH) / 2;
 
         return InteractiveViewer(
           transformationController: widget.transformationController,
@@ -265,20 +279,20 @@ class _BodyViewer3DState extends State<BodyViewer3D>
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          AppColors.surface.withValues(alpha: 0.82),
+                          AppColors.surface.withValues(alpha: 0.5),
                           Colors.transparent,
                           Colors.transparent,
-                          AppColors.surface.withValues(alpha: 0.96),
+                          AppColors.surface.withValues(alpha: 0.75),
                         ],
-                        stops: const [0.0, 0.25, 0.68, 1.0],
+                        stops: const [0.0, 0.1, 0.86, 1.0],
                       ),
                     ),
                   ),
                 ),
                 ...widget.organs.map((organ) {
                   final isSelected = organ.id == widget.selectedOrganId;
-                  final left = organ.hotspot.x * width;
-                  final top = organ.hotspot.y * height;
+                  final left = offX + organ.hotspot.x * imgW;
+                  final top = offY + organ.hotspot.y * imgH;
 
                   return Positioned(
                     left: left - 24,

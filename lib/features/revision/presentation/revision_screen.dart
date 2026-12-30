@@ -63,6 +63,13 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
 
     final favoritesCount = studyState.favoriteDiseaseIds.length +
         studyState.favoriteOrganIds.length;
+    final savedOrgans = ref
+        .watch(organsProvider)
+        .where((o) => studyState.favoriteOrganIds.contains(o.id))
+        .toList();
+    final savedDiseases = diseases
+        .where((d) => studyState.favoriteDiseaseIds.contains(d.id))
+        .toList();
     final masteredCount = studyState.masteredFlashcardIds
         .where((id) => allFlashcards.any((c) => c.id == id))
         .length;
@@ -511,6 +518,55 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
                 ),
               ),
             const SizedBox(height: 24),
+
+            // 3b. Guardados (órgãos e mapas marcados com o marcador)
+            if (savedOrgans.isNotEmpty || savedDiseases.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              Text('Guardados', style: textTheme.titleMedium),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ...savedOrgans.map(
+                    (o) => ActionChip(
+                      avatar: Icon(
+                        clinicalIconFromName(o.icone),
+                        size: 16,
+                        color: AppColors.onPrimaryContainer,
+                      ),
+                      label: Text(o.nome),
+                      labelStyle: textTheme.labelMedium,
+                      backgroundColor: AppColors.primaryContainer,
+                      side: BorderSide(
+                        color: AppColors.primary.withValues(alpha: 0.4),
+                      ),
+                      onPressed: () {
+                        ref.read(selectedSystemFilterProvider.notifier).state =
+                            'todos';
+                        ref.read(selectedOrganIdProvider.notifier).state = o.id;
+                        context.go('/atlas');
+                      },
+                    ),
+                  ),
+                  ...savedDiseases.map(
+                    (d) => ActionChip(
+                      avatar: Icon(
+                        clinicalIconFromName(d.icone),
+                        size: 16,
+                        color: AppColors.onSurface,
+                      ),
+                      label: Text(d.nome),
+                      labelStyle: textTheme.labelMedium,
+                      backgroundColor: AppColors.surfaceContainer,
+                      side: const BorderSide(color: AppColors.outline),
+                      onPressed: () => context.push('/mind-map/${d.id}'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+            ],
 
             // 4. Consultados Recentemente (100% histórico real)
             Row(
